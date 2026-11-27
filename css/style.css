@@ -1862,3 +1862,691 @@ body {
     text-align: left;
   }
 }
+
+
+/* =====================================================================
+   Line-break helpers
+   .br-mobile  -> only breaks on mobile + tablet
+   .br-desktop -> only breaks on desktop (1024px and up)
+   ===================================================================== */
+.br-desktop {
+  display: none;
+}
+
+
+/* =====================================================================
+   DESKTOP VIEW (1024px and up) - designed on a 1440px artboard
+   - Content column = 70rem (1120px), centred. Side margin = 160px at 1440.
+   - Below 1248px the column shrinks and every grid scales with it (fr units).
+   - Mobile (< 768px) and tablet (768px - 1023px) rules above are untouched.
+   ===================================================================== */
+@media (min-width: 64rem) {
+  :root {
+    --page-x: max(4rem, calc((100% - 70rem) / 2));
+
+    /* type scale (design sizes) */
+    --fs-display: 4.5rem;   /* 72px  Flood Std display  */
+    --lh-display: 4.75rem;  /* 76px */
+    --fs-xl: 2.75rem;       /* 44px  big bold headings  */
+    --lh-xl: 3.5rem;        /* 56px */
+    --fs-lg: 1.75rem;       /* 28px  sub headings       */
+    --lh-lg: 2.25rem;       /* 36px */
+    --fs-md: 1.25rem;       /* 20px  large body text    */
+
+    --card-gap: 4rem;
+  }
+
+  .br-desktop {
+    display: inline;
+  }
+
+  .br-mobile {
+    display: none;
+  }
+
+  /* ===== Header (1440 x 128) ===== */
+  .site-header {
+    grid-template-columns: 384fr 576fr auto;   /* title | 3 nav links (192px each) | button */
+    grid-template-rows: auto;
+    align-items: start;
+    column-gap: 0;
+    row-gap: 0;
+    min-height: 8rem;                          /* 128px */
+    padding: 2rem var(--page-x) 0;
+  }
+
+  .site-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-nav {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: start;
+    margin-top: 1.4375rem;                     /* text sits at y=59px like the design */
+  }
+
+  .donate-button {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    width: 10rem;                              /* 160px */
+    height: 3rem;                              /* 48px */
+    margin-top: 0.5rem;                        /* 40px from top */
+  }
+
+  /* ===== Hero (1440 x 672) ===== */
+  .hero {
+    display: grid;
+    grid-template-columns: 544fr 135fr 441fr;  /* white card | gap | slogan */
+    align-content: center;                     /* card is 128px from top and bottom */
+    min-height: 42rem;                         /* 672px */
+    padding: 0 var(--page-x);
+  }
+
+  .hero picture {
+    height: 100%;
+  }
+
+  .hero-slogan {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    width: auto;
+    min-height: 0;
+    margin: -0.5rem 0 0;
+    padding: 0;
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+  }
+
+  .issue-tab {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    width: 10rem;                              /* 160 x 40 */
+    height: 2.5rem;
+    margin: -1rem 0 0 4rem;                    /* 16px above the card, 64px in */
+  }
+
+  .issue-card {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: flex-start;
+    width: auto;
+    max-width: none;
+    min-height: 26rem;                         /* 416px */
+    margin: 0;
+    padding: 4.375rem 4rem 4.4375rem;
+    text-align: left;
+  }
+
+  .issue-card h3 {
+    width: 100%;
+    max-width: 26rem;                          /* 416px -> 4 lines like the design */
+    min-height: 0;
+    font-size: var(--fs-xl);
+    line-height: var(--lh-xl);
+  }
+
+  .issue-card a {
+    width: auto;
+    max-width: 100%;
+    min-height: 0;
+    margin: 1.6875rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .action-button {
+    bottom: -1.125rem;
+    width: 10rem;                              /* 160 x 40 */
+    height: 2.5rem;
+  }
+
+  /* ===== Action strip (1440 x 240) ===== */
+  .action-strip {
+    grid-template-columns: 288fr 288fr 288fr 256fr;   /* columns start at x=160 / 448 / 736 / 1024 */
+    column-gap: 0;
+    row-gap: 0;
+    align-items: start;
+    min-height: 15rem;                         /* 240px */
+    padding: 4.75rem var(--page-x) 5rem;
+  }
+
+  .action-item h3 {
+    margin: 0;
+    font-size: var(--fs-lg);                   /* 28px */
+    line-height: var(--lh-lg);
+  }
+
+  .action-item p {
+    max-width: 14.5rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* ===== What we do (1440 x 1072) ===== */
+  .what-we-do {
+    padding: 5.5rem var(--page-x) 10rem;       /* 88px top, 160px bottom */
+    text-align: left;
+  }
+
+  .what-we-do-badge {
+    display: flex;
+    width: 10rem;
+    margin-top: 0;
+  }
+
+  .mission-heading {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 2.125rem 0 0;
+    font-size: var(--fs-xl);                   /* 44 / 56 */
+    line-height: var(--lh-xl);
+  }
+
+  /* three 320px cards, 64px apart. The photo sticks out 32px to the right,
+     so the list keeps 32px of padding on the right side. */
+  .initiatives-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--card-gap);
+    margin: 4.875rem 0 0;
+    padding-right: 2rem;
+  }
+
+  .initiative-card {
+    display: block;
+    position: relative;
+    width: auto;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 0;                                /* white box (::after) starts 32px below the photo top */
+    text-align: left;
+  }
+
+  .initiative-photo-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    height: 14rem;                             /* 224px */
+    margin: 0 0 0 2rem;                        /* photo is pushed 32px right of the white box */
+  }
+
+  .initiative-photo-wrap img {
+    height: 14rem;
+  }
+
+  .initiative-content {
+    display: block;
+    position: relative;
+    z-index: 1;
+    padding: 1.59375rem 2rem 2rem;
+    background: transparent;
+  }
+
+  .initiative-content h3 {
+    width: auto;
+    min-height: 0;
+    margin: 0 0 0.625rem;
+    font-size: var(--fs-lg);
+    line-height: var(--lh-lg);
+  }
+
+  .initiative-content p {
+    width: 100%;
+    max-width: 16rem;                          /* 256px */
+    min-height: 0;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: -0.01rem;
+    text-align: left;
+  }
+
+  .initiative-link {
+    width: 10rem;                              /* 160 x 48 */
+    height: 3rem;
+    min-height: 3rem;
+    margin: 1.75rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  /* ===== Did you know (1440 x 1280) ===== */
+  .did-you-know {
+    min-height: 80rem;                         /* 1280px */
+  }
+
+  .did-you-know-inner {
+    grid-template-columns: 576fr 544fr;        /* heading | cards (cards start at x=736) */
+    grid-template-rows: auto auto 1fr;
+    column-gap: 0;
+    align-items: start;
+    max-width: none;
+    margin: 0;
+    padding: 8rem var(--page-x);
+  }
+
+  .did-you-know-heading {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+  }
+
+  .did-you-know-cta {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    width: auto;
+    min-width: 10rem;                          /* 160 x 48, grows if the label is longer */
+    height: 3rem;
+    min-height: 3rem;
+    margin: 3.5rem 0 0;
+    padding: 0 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  .fact-block {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: -1.25rem;                      /* tab pokes 20px above the first card */
+  }
+
+  .fact-tab {
+    width: 10rem;
+    height: 2.5rem;
+    margin: 0 0 -1.25rem 4rem;
+  }
+
+  .fact-cards {
+    gap: 2rem;
+  }
+
+  .fact-card {
+    width: 100%;                               /* 544px */
+    height: auto;
+    min-height: 14.5rem;                       /* 232px */
+    margin: 0;
+    padding: 0 3.5rem 0 4rem;
+    gap: 1.5rem;
+  }
+
+  .fact-stat {
+    margin: 0;
+    font-size: var(--fs-xl);                   /* 44px */
+    line-height: 1;
+  }
+
+  .fact-text {
+    width: 100%;
+    max-width: 20.75rem;
+    min-height: 0;
+    font-size: var(--fs-md);                   /* 20 / 30 */
+    line-height: 1.5;
+    letter-spacing: -0.0125rem;
+  }
+
+  .fact-share {
+    gap: 1rem;
+  }
+
+  /* ===== Stories (1440 x 824) ===== */
+  .stories-section {
+    padding: 6.75rem var(--page-x) 8rem;
+  }
+
+  .story-card {
+    display: grid;
+    grid-template-columns: 480fr 64fr 576fr;   /* quote box overlaps the photo by 64px */
+    grid-template-rows: 1.25rem auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+  }
+
+  .story-tab {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    width: 10rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .story-photo-wrap {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 640 / 568;
+    margin: 0;
+  }
+
+  .story-quote {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    align-self: center;                        /* centred on the photo, like the design */
+    width: auto;
+    max-width: none;
+    height: auto;
+    min-height: 21.5rem;                       /* 344px */
+    margin: 0;
+    padding: 3rem 4rem 3.5rem;
+    text-align: left;
+  }
+
+  .story-quote p {
+    width: 100%;
+    max-width: 25.75rem;
+    min-height: 0;
+    margin: 0;
+    font-size: var(--fs-lg);                   /* 28 / 36 */
+    line-height: var(--lh-lg);
+    text-align: left;
+  }
+
+  .story-quote footer {
+    margin: 2.375rem 0 0;
+    text-align: left;
+  }
+
+  .story-read-more {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;                           /* bottom lines up with the photo */
+    justify-self: start;
+    width: 10rem;
+    height: 3rem;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  /* ===== Event + latest news (1440 x 1726) ===== */
+  .event-section {
+    padding: 7rem var(--page-x);               /* 112px top and bottom */
+    text-align: left;
+  }
+
+  .event-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .event-heading {
+    width: 100%;
+    min-height: 0;
+    margin: 0 0 5.375rem;                      /* 86px to the first card */
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    text-align: left;
+  }
+
+  .event-card {
+    grid-template-columns: 576fr 96fr 448fr;   /* photo | gap | text */
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .event-card + .event-card {
+    grid-template-columns: 448fr 96fr 576fr;   /* text | gap | photo (mirrored) */
+    column-gap: 0;
+    margin-top: 7rem;                          /* 112px */
+  }
+
+  .event-photo-wrap {
+    grid-column: 1;
+    grid-row: 1 / 6;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;                       /* 576 x 576 */
+  }
+
+  .event-tab {
+    grid-column: 3;
+    width: 10rem;
+    height: 2.5rem;
+  }
+
+  .event-title {
+    grid-column: 3;
+    width: 100%;
+    min-height: 0;
+    margin: 2.625rem 0 0;                      /* 42px below the tab */
+    font-size: var(--fs-xl);                   /* 44 / 56 */
+    line-height: var(--lh-xl);
+    text-align: left;
+  }
+
+  .event-description {
+    grid-column: 3;
+    width: 100%;
+    min-height: 0;
+    margin: 1.15625rem 0 0;
+    font-size: var(--fs-md);                   /* 20 / 32 */
+    line-height: 1.6;
+    letter-spacing: -0.0125rem;
+    text-align: left;
+  }
+
+  .event-read-more {
+    grid-column: 3;
+    width: 10rem;
+    height: 3rem;
+    margin: 3rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  /* second card: text on the left, photo on the right */
+  .event-card + .event-card .event-photo-wrap {
+    grid-column: 3;
+  }
+
+  .event-card + .event-card .event-tab,
+  .event-card + .event-card .event-title,
+  .event-card + .event-card .event-description,
+  .event-card + .event-card .event-read-more {
+    grid-column: 1;
+  }
+
+  .event-card + .event-card .event-title {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .event-card + .event-card .event-description {
+    width: 100%;
+  }
+
+  .event-card + .event-card .event-read-more {
+    margin-top: 3rem;
+  }
+
+  /* ===== Newsletter (1440 x 208) ===== */
+  .newsletter-section {
+    display: flex;
+    align-items: center;
+    min-height: 13rem;                         /* 208px */
+    padding: 0 var(--page-x);
+  }
+
+  .newsletter-inner {
+    display: grid;
+    grid-template-columns: 560fr 544fr;        /* heading | form (form starts at x=736) */
+    column-gap: 1rem;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .newsletter-heading {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: var(--lh-lg);
+  }
+
+  .newsletter-form {
+    gap: 2rem;
+  }
+
+  .newsletter-input {
+    height: 3rem;                              /* 48px */
+    padding: 0 1.5rem;
+    font-size: var(--fs-md);
+    line-height: 1.5rem;
+    letter-spacing: -0.0125rem;
+  }
+
+  .newsletter-submit {
+    width: 10rem;                              /* 160 x 48 */
+    min-width: 10rem;
+    height: 3rem;
+    padding: 0;
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  /* ===== Footer (1440 x 370) ===== */
+  .site-footer {
+    min-height: 23.125rem;                     /* 370px */
+    padding: 6.5rem var(--page-x) 8rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 288fr 192fr 192fr 448fr;   /* brand | contact | links | follow (+ slogan) */
+    grid-template-rows: auto;
+    align-items: start;
+    justify-items: start;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .footer-brand {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    margin-top: 0.4375rem;
+  }
+
+  .footer-contact {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* "Learn more" sits in the middle column in the design */
+  .footer-nav + .footer-nav {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  /* "Follow us" is the last column */
+  .footer-contact + .footer-nav {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .footer-heading {
+    width: min(10rem, calc(100% - 1rem));      /* 160px underline */
+    margin: 0.75rem 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #354463;
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+    letter-spacing: 0.035rem;
+  }
+
+  .footer-nav {
+    width: 100%;
+  }
+
+  .footer-links li {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .footer-links a {
+    line-height: 1.25rem;
+  }
+
+  .footer-slogan {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    text-align: right;
+  }
+}
+
+
+/* Compact desktop (1024px - 1247px): same layout, smaller type and gaps */
+@media (min-width: 64rem) and (max-width: 77.9375rem) {
+  :root {
+    --fs-display: 3.25rem;  /* 52px */
+    --lh-display: 3.5rem;
+    --fs-xl: 2rem;          /* 32px */
+    --lh-xl: 2.5rem;
+    --fs-lg: 1.375rem;      /* 22px */
+    --lh-lg: 1.75rem;
+    --fs-md: 1.0625rem;     /* 17px */
+    --card-gap: 2rem;
+  }
+
+  .issue-card {
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .issue-tab {
+    margin-left: 2rem;
+  }
+
+  .fact-card {
+    padding-left: 2.5rem;
+    padding-right: 2rem;
+    gap: 1rem;
+  }
+
+  .fact-tab {
+    margin-left: 2.5rem;
+  }
+
+  .story-quote {
+    padding-right: 2rem;
+    padding-left: 2.5rem;
+  }
+}
