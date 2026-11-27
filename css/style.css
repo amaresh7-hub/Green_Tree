@@ -1,4 +1,6 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -14,6 +16,25 @@ body {
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+/* Keep on base .hero rules */
+.hero picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero picture img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.76;
 }
 
 .visually-hidden {
@@ -1119,5 +1140,725 @@ body {
   .footer-slogan {
     font-size: 38px;
     line-height: 40px;
+  }
+}
+
+/* Tablet View (768px) */
+@media (min-width: 48rem) {
+  .site-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    column-gap: 1.5rem;
+    row-gap: 0.5625rem;
+    width: 100%;
+    min-height: 8rem; /* 128px */
+    padding: 1.25rem 4rem 0.75rem; /* 20px top, 64px left/right */
+    background: #ffffff;
+  }
+
+  .site-title {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 10rem; /* 160px */
+    min-height: 3.9375rem; /* 63px */
+    margin: 0;
+    font-size: 1.375rem; /* 22px */
+    font-weight: 700;
+    line-height: 1.75rem; /* 28px */
+    letter-spacing: 0;
+    color: #354463;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.3125rem; /* ~37px spacing between links */
+  }
+
+  .site-nav a {
+    font-size: 1rem; /* 16px */
+    font-weight: 300;
+    line-height: 1.5rem; /* 24px */
+    letter-spacing: -0.01rem;
+    color: #354463;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .donate-button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 8.75rem; /* 140px */
+    height: 3rem; /* 48px */
+    margin-top: 1.25rem; /* 20px + 20px = 40px from top */
+    padding: 0 1rem;
+    border-radius: 6.25rem; /* 100px */
+    background: #c1f7d5;
+    color: #354463;
+    font-size: 1.125rem; /* 18px */
+    font-weight: 700;
+    line-height: 1.375rem; /* 22px */
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    display: flow-root;
+    min-height: 43rem; /* 688px */
+    padding-bottom: 5rem; /* 80px space below issue card */
+  }
+
+  .hero picture {
+    height: 43rem; /* 688px */
+  }
+
+  .hero picture img {
+    height: 100%;
+    opacity: 0.76;
+  }
+
+  .hero-slogan {
+    width: 11.3125rem; /* 181px */
+    min-height: 8.5rem; /* 136px */
+    margin: 0;
+    padding-top: 4.3125rem; /* 69px */
+    padding-left: 4rem; /* 64px */
+    font-size: 2.75rem; /* 44px */
+    line-height: 2.875rem; /* 46px */
+  }
+
+  .issue-tab {
+    width: 9.75rem; /* 156px */
+    height: 2.5rem; /* 40px */
+    margin: 4.875rem auto -1.5rem 8rem;
+  }
+
+  .issue-card {
+    align-items: flex-start;
+    width: calc(100% - 8rem); /* 640px at 768px viewport */
+    max-width: 40rem; /* 640px */
+    min-height: 19.3125rem; /* 309px */
+    margin: 0 auto;
+    padding: 3.6875rem 4rem 2.3125rem;
+    text-align: left;
+  }
+
+  .issue-card h3 {
+    width: 32rem; /* 512px */
+    max-width: 100%;
+    min-height: 8.625rem; /* 138px */
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    line-height: 2.875rem; /* 46px */
+    letter-spacing: 0;
+  }
+
+  .issue-card h3 br {
+    display: none;
+  }
+
+  .issue-card a {
+    width: 23.5rem; /* 376px */
+    max-width: 100%;
+    min-height: 1rem; /* 16px */
+    margin-top: 2rem;
+    margin-left: 0.1875rem; /* 3px */
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem; /* 24px */
+    letter-spacing: -0.01rem;
+  }
+
+  .action-button {
+    bottom: -1.375rem;
+    left: 50%;
+    width: 9.75rem; /* 156px */
+    height: 2.5rem; /* 40px */
+    transform: translateX(-50%);
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.0625rem; /* 17px */
+    letter-spacing: 0.035rem;
+  }
+
+  /* ===== Action Strip ===== */
+  .action-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4.125rem; /* 66px */
+    row-gap: 3.25rem; /* 52px */
+    min-height: 21rem; /* 336px */
+    padding: 4rem 4rem 3.5rem;
+  }
+
+  .action-item h3 {
+    margin: 0 0 0.75rem; /* 12px */
+    font-size: 1.375rem; /* 22px */
+    font-weight: 700;
+    line-height: 1.75rem; /* 28px */
+    letter-spacing: 0;
+  }
+
+  .action-item p {
+    max-width: 16rem; /* 256px */
+    font-size: 1rem; /* 16px */
+    font-weight: 300;
+    line-height: 1.5rem; /* 24px */
+    letter-spacing: -0.01rem;
+  }
+
+  /* ===== What We Do ===== */
+  .what-we-do {
+    padding: 4.4375rem 4rem 4rem;
+    text-align: left;
+  }
+
+  .what-we-do-badge {
+    width: 10rem; /* 160px */
+    min-height: 2.5rem; /* 40px */
+    margin-top: 0;
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+    letter-spacing: 0.035rem;
+  }
+
+  .mission-heading {
+    width: 40rem; /* 640px */
+    max-width: 100%;
+    min-height: 8.75rem; /* 140px */
+    margin: 2rem 0 0;
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    line-height: 2.875rem; /* 46px */
+    letter-spacing: 0;
+    text-align: left;
+  }
+
+  .initiatives-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* 32px: white box bottom -> next photo top (XD pitch is 344px per card) */
+    margin-top: 3.5rem; /* 56px */
+  }
+
+  .initiative-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18rem 1fr; /* 288px photo + text column */
+    /* Fixed rows so nothing shifts:
+       row 1 = 118px (title area), row 2 = 83px (118 + 83 = 201px photo height),
+       row 3 = rest (holds the Read more button) */
+    grid-template-rows: 7.375rem 5.1875rem 1fr;
+    column-gap: 2rem; /* 32px */
+    width: 40rem; /* 640px */
+    max-width: 100%;
+    height: 19.5rem; /* 312px: 32px photo overhang + 280px white box */
+    margin: 0;
+    padding: 0 2.5rem 0 2rem;
+    text-align: left;
+  }
+
+  .initiative-card::after {
+    content: "";
+    position: absolute;
+    top: 2rem; /* 32px */
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    background: #ffffff;
+  }
+
+  .initiative-photo-wrap {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    position: relative;
+    z-index: 2;
+    width: 18rem; /* 288px */
+    max-width: none;
+    height: 12.5625rem; /* 201px */
+    margin: 0;
+    background: #354463;
+  }
+
+  .initiative-photo-wrap img {
+    width: 100%;
+    height: 12.5625rem; /* 201px */
+    opacity: 0.76;
+  }
+
+  /* h3, p and link become direct grid items of .initiative-card */
+  .initiative-content {
+    display: contents;
+  }
+
+  .initiative-content h3 {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+    width: 9rem; /* 144px */
+    max-width: 100%;
+    min-height: 3.125rem; /* 50px */
+    margin: 4.25rem 0 0; /* 68px from card top = 36px inside the white box */
+    font-size: 1.375rem; /* 22px */
+    font-weight: 700;
+    line-height: 1.75rem; /* 28px */
+    letter-spacing: 0;
+  }
+
+  .initiative-content p {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    position: relative;
+    z-index: 2;
+    width: 15.375rem; /* 246px */
+    max-width: 100%;
+    min-height: 7rem; /* 112px */
+    margin: 2rem 0 0; /* 32px below title */
+    font-size: 1rem; /* 16px */
+    font-weight: 300;
+    line-height: 1.5rem; /* 24px */
+    letter-spacing: -0.01rem;
+    text-align: left;
+  }
+
+  /* Read more: 156x40 pill, x=220 (right edge 8px inside the photo's right edge),
+     23px below the photo bottom */
+  .initiative-link {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    align-self: start;
+    position: relative;
+    z-index: 2;
+    width: 9.75rem; /* 156px */
+    height: 2.5rem; /* 40px */
+    min-height: 2.5rem;
+    margin: 1.4375rem 0.5rem 0 0; /* 23px top, 8px right */
+    padding: 0 1rem;
+    border-radius: 6.25rem; /* 100px */
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.375rem; /* 22px */
+  }
+
+  /* ===== Did You Know ===== */
+  .did-you-know {
+    min-height: 52rem; /* ~832px: 64 top + 704 cards + 64 bottom */
+  }
+
+  /* @2x background is already green-tinted in the design, show it at full strength */
+  .did-you-know-bg {
+    opacity: 1;
+    object-position: center bottom;
+  }
+
+  /* 192px heading column + 384px card column, 64px gap, 64px side padding */
+  .did-you-know-inner {
+    display: grid;
+    grid-template-columns: 12rem 24rem; /* 192px | 384px (cards start at x=320) */
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem; /* 64px */
+    align-items: start;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 4rem; /* 64px */
+  }
+
+  .did-you-know-heading {
+    grid-column: 1;
+    grid-row: 1;
+    width: 12rem; /* 192px -> CLIMATE / CHANGE / IS A / HUNGER / ISSUE. */
+    min-height: 14.375rem; /* 5 lines x 46px = 230px */
+    font-size: 2.75rem; /* 44px */
+    line-height: 2.875rem; /* 46px */
+  }
+
+  .did-you-know-cta {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    width: 9.75rem; /* ~156px */
+    height: 2.5rem; /* 40px */
+    min-height: 2.5rem;
+    margin: 1.375rem 0 0; /* 22px below heading */
+    padding: 0;
+  }
+
+  .fact-block {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+
+  /* Tab overlaps first card by 20px, aligned with card text (x=352) */
+  .fact-tab {
+    width: 10rem; /* 160px */
+    height: 2.5rem; /* 40px */
+    margin: 0 0 -1.25rem 2rem;
+  }
+
+  .fact-cards {
+    gap: 2rem; /* 32px */
+  }
+
+  .fact-card {
+    width: 24rem; /* 384px */
+    height: 9.5rem; /* 152px */
+    min-height: 9.5rem;
+    margin: 0;
+    padding: 0 2rem; /* 32px left and right */
+    gap: 1rem;
+    align-items: center;
+  }
+
+  /* cancel the mobile rule that changes padding-top on cards 2-4 */
+  .fact-cards .fact-card:not(:first-child) {
+    padding-top: 0;
+  }
+
+  .fact-copy {
+    flex: 1;
+  }
+
+  .fact-stat {
+    min-height: 0;
+    margin: 0 0 0.75rem; /* 12px */
+    font-size: 2.25rem; /* 36px */
+    line-height: 2.25rem;
+    letter-spacing: 0;
+  }
+
+  .fact-text {
+    width: 14rem; /* 224px */
+    min-height: 2.75rem; /* 44px = 2 lines */
+    font-size: 1rem; /* 16px */
+    line-height: 1.375rem; /* 22px */
+    letter-spacing: -0.01rem;
+  }
+
+  .fact-share {
+    gap: 1.625rem; /* 26px between circles */
+  }
+
+  .share-btn {
+    width: 2rem; /* 32px */
+    height: 2rem;
+  }
+
+  .share-btn img {
+    width: 16px;
+    height: 13px;
+  }
+
+  /* ===== Stories (XD group: 640 x 880 at x=64) ===== */
+  /* Section 768 x 999: 47px above the group, 72px below (47 + 880 + 72 = 999) */
+  .stories-section {
+    padding: 2.9375rem 4rem 4.5rem;
+  }
+
+  .story-card {
+    width: 40rem; /* 640px */
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  /* Tab: 160 x 40, 64px in from the card's left edge, overlaps the photo by 23px */
+  .story-tab {
+    width: 10rem; /* 160px */
+    min-height: 2.5rem; /* 40px */
+    height: 2.5rem;
+    margin: 0 0 -1.4375rem 4rem; /* photo top ends up 17px below the card top */
+    padding: 0;
+  }
+
+  /* Photo: 576 x 568 at the card's left edge */
+  .story-photo-wrap {
+    width: 36rem; /* 576px */
+    max-width: 100%;
+    height: 35.5rem; /* 568px */
+    margin: 0 0 -4rem; /* quote box slides 64px over the photo bottom */
+  }
+
+  /* Quote box: 576 x 287, 64px in from the left, sits on top of the photo */
+  .story-quote {
+    position: relative;
+    z-index: 2;
+    width: 36rem; /* 576px */
+    max-width: calc(100% - 4rem);
+    min-height: 0;
+    height: 17.9375rem; /* 287px */
+    margin: 0 0 2rem 4rem; /* 32px gap to Read more */
+    padding: 3.8125rem 0 0 4rem; /* 61px top, 64px left */
+    text-align: left;
+  }
+
+  .story-quote p {
+    width: 30.5625rem; /* 489px */
+    max-width: 100%;
+    min-height: 0;
+    margin: 0;
+    font-size: 1.375rem; /* 22px */
+    line-height: 1.75rem; /* 28px */
+    text-align: left;
+  }
+
+  .story-quote footer {
+    width: 100%;
+    min-height: 0;
+    margin: 2.25rem 0 0; /* 36px below the quote text */
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.0625rem; /* 17px */
+    letter-spacing: 0.035rem; /* 0.56px */
+    text-align: left;
+  }
+
+  /* Read more: 156 x 40, aligned with the quote box's left edge */
+  .story-read-more {
+    width: 9.75rem; /* 156px */
+    height: 2.5rem; /* 40px */
+    margin: 0 0 0 4rem;
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.375rem; /* 22px */
+  }
+
+  /* ===== Event & Latest News (XD section: 768 x 1225) =====
+     67 top + 92 heading + 57 gap + 451 event + 77 gap + 409 news + 72 bottom = 1225 */
+  .event-section {
+    padding: 4.1875rem 4rem 4.5rem; /* 67px top, 64px sides, 72px bottom */
+    text-align: left;
+  }
+
+  .event-inner {
+    width: 40rem; /* 640px */
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .event-heading {
+    width: 100%;
+    min-height: 0;
+    margin: 0 0 3.5625rem; /* 57px to the first card */
+    text-align: left;
+  }
+
+  /* hide the 1st and 3rd <br> so it reads on two lines:
+     LET'S TAKE ACTION NOW / TO SAVE THE FUTURE. */
+  .event-heading br:nth-of-type(odd) {
+    display: none;
+  }
+
+  /* Card = 2 columns. Event: photo left, text right. Latest news: text left, photo right. */
+  .event-card {
+    display: grid;
+    grid-template-columns: 18rem 18rem; /* 288px | 288px */
+    column-gap: 4rem; /* 64px -> text column starts at x=416 */
+    align-items: start;
+    justify-items: start;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Latest news: 292px text column, 60px gap, 288px photo at x=416 */
+  .event-card + .event-card {
+    grid-template-columns: 18.25rem 18rem;
+    column-gap: 3.75rem; /* 60px */
+    margin-top: 4.8125rem; /* 77px after the event card */
+  }
+
+  /* title, description and button become direct grid items */
+  .event-body {
+    display: contents;
+  }
+
+  .event-photo-wrap {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    width: 18rem; /* 288px */
+    height: 18rem; /* 288px */
+    margin: 0;
+  }
+
+  .event-tab {
+    grid-column: 2;
+    grid-row: 1;
+    width: 10rem; /* 160px */
+    height: 2.5rem; /* 40px */
+    min-height: 2.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .event-title {
+    grid-column: 2;
+    grid-row: 2;
+    width: 13.5rem; /* 216px -> 3 lines */
+    min-height: 6.75rem; /* 3 lines x 36px */
+    margin: 2.25rem 0 0; /* 36px below the tab */
+    font-size: 1.75rem; /* 28px */
+    line-height: 2.25rem; /* 36px */
+    text-align: left;
+  }
+
+  .event-description {
+    grid-column: 2;
+    grid-row: 3;
+    width: 17.5rem; /* 280px */
+    min-height: 10.5rem; /* 7 lines x 24px */
+    margin: 1.5625rem 0 0; /* 25px below the title */
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem; /* 24px */
+    letter-spacing: -0.01rem;
+    text-align: left;
+  }
+
+  .event-read-more {
+    grid-column: 2;
+    grid-row: 4;
+    width: 9.75rem; /* 156px */
+    height: 2.5rem; /* 40px */
+    margin: 2.125rem 0 0; /* 34px below the description */
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.375rem; /* 22px */
+  }
+
+  /* --- Latest news (second card): text in column 1, photo in column 2 --- */
+  .event-card + .event-card .event-photo-wrap {
+    grid-column: 2;
+  }
+
+  .event-card + .event-card .event-tab,
+  .event-card + .event-card .event-title,
+  .event-card + .event-card .event-description,
+  .event-card + .event-card .event-read-more {
+    grid-column: 1;
+  }
+
+  .event-card + .event-card .event-title {
+    width: 17.875rem; /* 286px -> 2 lines */
+    min-height: 4.5rem; /* 2 lines x 36px */
+  }
+
+  .event-card + .event-card .event-description {
+    width: 18.25rem; /* 292px */
+  }
+
+  .event-card + .event-card .event-read-more {
+    margin-top: 1.75rem; /* 28px */
+  }
+
+  /* ===== Newsletter (XD section: 768 x 255) =====
+     61 top + 56 heading + 35 gap + 40 form + 63 bottom = 255 */
+  .newsletter-section {
+    min-height: 15.9375rem; /* 255px */
+    padding: 3.8125rem 4rem 3.9375rem; /* 61px top, 64px sides, 63px bottom */
+  }
+
+  .newsletter-inner {
+    width: 40rem; /* 640px */
+    max-width: 100%;
+  }
+
+  .newsletter-heading {
+    width: 28rem; /* 448px -> 2 lines */
+    min-height: 0;
+    margin: 0 0 2.1875rem; /* 35px to the form */
+  }
+
+  /* input 448 + gap 32 + button 160 = 640 */
+  .newsletter-form {
+    gap: 2rem; /* 32px */
+  }
+
+  .newsletter-input {
+    padding: 0 1.5rem; /* 24px */
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem;
+    letter-spacing: -0.01rem;
+  }
+
+  .newsletter-submit {
+    width: 10rem; /* 160px */
+    min-width: 10rem;
+    padding: 0;
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.375rem; /* 22px */
+  }
+
+  /* ===== Footer (XD section: 768 x 432) =====
+     60 top + 175 (row 1) + 138 slogan + 59 bottom = 432 */
+  .site-footer {
+    min-height: 27rem; /* 432px */
+    padding: 3.75rem 4rem 3.6875rem; /* 60px top, 64px sides, 59px bottom */
+  }
+
+  /* 3 columns at x=64 / 288 / 512 */
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 14rem 14rem 12rem; /* 224px | 224px | 192px */
+    grid-template-rows: 10.9375rem auto; /* row 2 starts 235px below the footer top */
+    align-items: start;
+    justify-items: start;
+    width: 40rem; /* 640px */
+    max-width: 100%;
+  }
+
+  /* brand, contact, follow, learn more and the slogan all sit in one grid */
+  .footer-grid {
+    display: contents;
+  }
+
+  /* two lines: The Green / Trees Initiative */
+  .footer-brand {
+    grid-column: 1;
+    grid-row: 1;
+    width: 10rem; /* 160px */
+    min-height: 0;
+    font-size: 1.375rem; /* 22px */
+    line-height: 1.75rem; /* 28px */
+  }
+
+  .footer-brand br:nth-of-type(2) {
+    display: none;
+  }
+
+  .footer-contact {
+    grid-column: 2;
+    grid-row: 1;
+    width: 7.875rem; /* 126px */
+    margin-top: 0.375rem; /* heading 6px lower than the Follow us heading */
+  }
+
+  /* Follow us */
+  .footer-contact + .footer-nav {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* Learn more */
+  .footer-nav + .footer-nav {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0.4375rem; /* 7px */
+  }
+
+  .footer-slogan {
+    grid-column: 3;
+    grid-row: 2;
+    width: 11.3125rem; /* 181px */
+    min-height: 0;
+    margin: 0;
+    text-align: left;
   }
 }
