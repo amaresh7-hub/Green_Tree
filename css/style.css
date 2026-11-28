@@ -1,13 +1,24 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* =====================================================================
+   THE GREEN TREES INITIATIVE - HOME PAGE (MOBILE + TABLET)
+   Mobile  : base styles, built from the XD artboard "Mobile - Home" (376px).
+   Tablet  : @media (min-width: 48rem), built from "Tablet - Home" (768px).
+   Every size, gap and position was measured from those artboards.
+   ===================================================================== */
 
-body {
-  margin: 0;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+/* ---------- Tokens ---------- */
+:root {
+  --navy: #354463;
+  --mint: #c1f7d5;
+  --white: #ffffff;
+  --teal: #234952;                      /* "Did you know" fallback colour */
+
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Flood Std", "flood-std", "Permanent Marker", cursive;
+
+  /* Side gutter: 32px on the 376px artboard; the 312px content column
+     stays centred on wider phones. Shrinks to 16px on very small screens. */
+  --min-gutter: 32px;
+  --gutter: max(var(--min-gutter), calc((100% - 312px) / 2));
 }
 
 @font-face {
@@ -18,23 +29,46 @@ body {
   font-display: swap;
 }
 
-/* Keep on base .hero rules */
-.hero picture {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.hero picture img {
-  position: static;
+html {
+  -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, blockquote, address, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  opacity: 0.76;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -49,25 +83,82 @@ body {
   border: 0;
 }
 
+/* Line-break helpers: mobile and tablet break headings differently */
+.br-tablet {
+  display: none;
+}
+
+/* ---------- Shared pieces ---------- */
+
+/* Rounded mint button used everywhere */
+.donate-button,
+.initiative-link,
+.did-you-know-cta,
+.story-read-more,
+.event-read-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 100px;
+  background: var(--mint);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Square 160 x 40 label tabs that overlap the box below them */
+.issue-tab,
+.action-button,
+.what-we-do-badge,
+.fact-tab,
+.story-tab,
+.event-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  letter-spacing: 0.56px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Brush display type (Flood Std) */
+.hero-slogan,
+.did-you-know-heading,
+.event-heading,
+.footer-slogan {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 46px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* =====================================================================
+   HEADER  (0 - 200)
+   ===================================================================== */
 .site-header {
   display: grid;
-  grid-template-columns: 7.8125rem minmax(0, 1fr);
-  grid-template-rows: 80px 15px 56px;
-  column-gap: 4.6875rem;
-  width: 100%;
-  min-height: 200px;
-  padding: 32px 32px 17px;
-  background: #fff;
+  grid-template-columns: 168px minmax(0, 1fr);   /* nav starts at x = 200 */
+  row-gap: 26px;
+  padding: 30px var(--gutter) 32px;
+  background: var(--white);
 }
 
 .site-title {
   grid-column: 1;
   grid-row: 1;
-  align-self: center;
-  margin: 0;
-  font-size: 1.125rem;
+  margin-top: 13px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.375rem;
+  line-height: 22px;
 }
 
 .site-title span {
@@ -76,49 +167,44 @@ body {
 
 .site-nav {
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 6px;
 }
 
 .site-nav a {
-  color: #354463;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 300;
-  line-height: 1.25rem;
-  letter-spacing: -0.00875rem;
+  line-height: 20px;
+  letter-spacing: -0.14px;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .donate-button {
   grid-column: 1 / -1;
-  grid-row: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 2rem;
-  background: #c1f7d5;
-  color: #354463;
-  font-size: 1.125rem;
-  font-weight: 700;
-  text-decoration: none;
+  grid-row: 2;
+  font-size: 18px;
+  line-height: 22px;
 }
 
-/* Hero Section */
+/* =====================================================================
+   HERO  (200 - 792)
+   ===================================================================== */
 .hero {
   position: relative;
-  overflow: visible;
-  width: 100%;
-  min-height: 41.5rem;
-  background: #354463;
+  padding-bottom: 48px;
+  background: var(--navy);
 }
 
-.hero img {
+.hero picture {
   position: absolute;
   inset: 0;
   display: block;
+}
+
+.hero picture img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -126,45 +212,19 @@ body {
   opacity: 0.76;
 }
 
-/* 232px page top - 200px header height = 32px inside .hero */
 .hero-slogan {
   position: relative;
   z-index: 1;
-  width: 181px;
-  min-height: 136px;
-  margin: 0;
-  padding-top: 32px;
-  padding-left: 32px;
-  box-sizing: content-box;
-  color: #ffffff;
-  font-family: "flood-std", "Flood Std", "Permanent Marker", cursive;
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 46px;
-  letter-spacing: 0;
-  text-align: left;
-  text-transform: uppercase;
-  opacity: 1;
+  padding: 24px var(--gutter) 0;
+  color: var(--white);
 }
 
 .issue-tab {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 10rem;
-  height: 2.5rem;
-  margin: 7.25rem auto -1.25rem;
-  background: #354463;
-  color: #fff;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.0625rem;
-  letter-spacing: 0.035rem;
-  text-align: center;
-  text-transform: uppercase;
+  margin: 122px auto -20px;                    /* tab top = 484 */
+  background: var(--navy);
+  color: var(--white);
 }
 
 .issue-card {
@@ -173,73 +233,52 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: calc(100% - 4rem);
-  min-height: 15rem;
-  margin: 0 2rem 3.5rem;
-  padding: 2.75rem 1rem 1.75rem;
-  background: #fff;
+  margin: 0 var(--gutter);
+  padding: 53px 16px 30px;                     /* card = 240px tall */
+  background: var(--white);
   text-align: center;
 }
 
 .issue-card h3 {
-  width: 17.375rem;
-  max-width: 100%;
-  margin: 0;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 1.375rem;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.75rem;
-  letter-spacing: 0;
+  line-height: 28px;
+  text-wrap: balance;
 }
 
 .issue-card a {
   display: block;
-  width: 15.5rem;
-  max-width: 100%;
-  min-height: 2.625rem;
-  margin-top: 1.5rem;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 0.875rem;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 25px;
+  font-size: 14px;
   font-weight: 300;
-  line-height: 1.3125rem;
-  letter-spacing: -0.00875rem;
+  line-height: 24px;
+  letter-spacing: -0.14px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .action-button {
   position: absolute;
-  bottom: -1.25rem;
+  bottom: -15px;                               /* straddles hero bottom edge */
   left: 50%;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 10rem;
-  height: 2.5rem;
   transform: translateX(-50%);
-  background: #354463;
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.0625rem;
-  letter-spacing: 0.035rem;
-  text-decoration: none;
-  text-transform: uppercase;
+  background: var(--navy);
+  color: var(--white);
 }
 
-/* Action Strip */
+/* =====================================================================
+   TAKE ACTION STRIP  (792 - 1120)
+   ===================================================================== */
 .action-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: auto;
-  column-gap: 1.5rem;
-  row-gap: 2rem;
-  min-height: 20.875rem;
-  padding: 3.875rem 2rem;
-  background: #c1f7d5;
+  column-gap: 24px;
+  row-gap: 30px;
+  padding: 64px var(--gutter) 62px;
+  background: var(--mint);
 }
 
 .action-item {
@@ -247,86 +286,66 @@ body {
 }
 
 .action-item h3 {
-  margin: 0 0 0.25rem;
-  color: #354463;
-  font-size: clamp(1rem, 4.8vw, 1.125rem);
+  margin-bottom: 4px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.375rem;
+  line-height: 22px;
 }
 
 .action-item p {
-  margin: 0;
-  color: #354463;
-  font-size: clamp(0.8125rem, 3.733vw, 0.875rem);
+  font-size: 14px;
   font-weight: 300;
-  line-height: 1.25rem;
-  letter-spacing: -0.00875rem;
+  line-height: 20px;
+  letter-spacing: -0.14px;
   overflow-wrap: break-word;
 }
 
-/* What We Do Section */
+/* =====================================================================
+   WHAT WE DO  (1120 - 2848)
+   ===================================================================== */
 .what-we-do {
-  position: relative;
-  padding: 0 2rem 3.5rem;
-  background: #354463;
-  color: #fff;
+  padding: 43px var(--gutter) 32px;
+  background: var(--navy);
+  color: var(--white);
   text-align: center;
 }
 
 .what-we-do-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 10rem;
-  min-height: 2.5rem;
-  margin-top: 1.125rem;
-  padding: 0.5rem 0.75rem;
-  background: #fff;
-  color: #354463;
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.0625rem;
-  letter-spacing: 0.035rem;
-  text-transform: uppercase;
+  margin: 0 auto;
+  background: var(--white);
+  color: var(--navy);
 }
 
 .mission-heading {
-  max-width: 21rem;
-  margin: 2rem auto 2.5rem;
-  color: #fff;
-  font-size: clamp(1.375rem, 6vw, 1.75rem);
+  margin: 19px 0 46px;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 28px;
 }
 
 .initiatives-list {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 32px;
 }
 
+/* Photo (176px) overlaps the white box by 143px and sticks out 33px above */
 .initiative-card {
   position: relative;
-  width: 100%;
-  max-width: 22rem;
-  margin: 0 auto;
-  text-align: center;
 }
 
 .initiative-photo-wrap {
   position: relative;
   z-index: 2;
-  width: 248px;
-  max-width: calc(100% - 2rem);
-  margin: 0 auto -3.5rem;
-  background: #354463;
+  height: 176px;
+  margin: 0 32px;
   overflow: hidden;
+  background: var(--navy);
 }
 
 .initiative-photo-wrap img {
-  display: block;
   width: 100%;
-  height: 176px;
+  height: 100%;
   object-fit: cover;
   opacity: 0.76;
 }
@@ -334,69 +353,53 @@ body {
 .initiative-content {
   position: relative;
   z-index: 1;
-  padding: 4.75rem 1.5rem 2.25rem;
-  background: #fff;
-  color: #354463;
+  margin-top: -143px;
+  padding: 176px 16px 32px;                    /* white box = 415px tall */
+  background: var(--white);
+  color: var(--navy);
 }
 
 .initiative-content h3 {
-  margin: 0 0 0.875rem;
-  color: #354463;
-  font-size: 1.25rem;
+  margin-bottom: 17px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 22px;
 }
 
 .initiative-content p {
-  width: 242px;
-  max-width: 100%;
-  min-height: 94px;
+  max-width: 242px;
   margin: 0 auto;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 300;
   line-height: 20px;
   letter-spacing: -0.14px;
-  text-align: center;
-  opacity: 1;
 }
 
 .initiative-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 152px;
   max-width: 100%;
-  min-height: 40px;
-  margin-top: 1.25rem;
-  padding: 0 1rem;
-  border-radius: 100px;
-  background: #c1f7d5;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  margin: 28px auto 0;
   font-size: 16px;
-  font-weight: 700;
   line-height: 20px;
-  letter-spacing: 0px;
-  text-decoration: none;
-  opacity: 1;
 }
 
-/* Did You Know Section */
+/* =====================================================================
+   DID YOU KNOW  (2848 - 3856)
+   ===================================================================== */
 .did-you-know {
   position: relative;
   overflow: hidden;
-  width: 100%;
-  min-height: 44rem;
-  background: #234952;
-  color: #fff;
+  background: var(--teal);
+  color: var(--white);
 }
 
-.did-you-know-bg {
+.did-you-know picture {
   position: absolute;
   inset: 0;
   display: block;
+}
+
+.did-you-know-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -407,1333 +410,721 @@ body {
 .did-you-know-inner {
   position: relative;
   z-index: 1;
-  padding: 3.5rem 2rem 3.5rem;
+  padding: 56px var(--gutter) 32px;
 }
 
 .did-you-know-heading {
-  width: 312px;
-  max-width: 100%;
-  min-height: 192px;
-  margin: 0;
-  color: #ffffff;
-  font-family: "Flood Std", "flood-std", "Permanent Marker", cursive;
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 46px;
-  letter-spacing: 0px;
+  color: var(--white);
   text-align: left;
-  text-transform: uppercase;
-  opacity: 1;
 }
 
 .did-you-know-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 134px;
-  max-width: 100%;
-  min-height: 40px;
-  margin-top: 1.375rem;
-  margin-left: 13px;
-  padding: 0 1.25rem;
-  border-radius: 100px;
-  background: #c1f7d5;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  width: 152px;
+  margin-top: 24px;                            /* button top = 3112 */
+  padding: 0 0 0 13px;
+  justify-content: flex-start;
   font-size: 16px;
-  font-weight: 700;
   line-height: 20px;
-  letter-spacing: 0px;
-  text-align: left;
-  text-decoration: none;
-  opacity: 1;
+  white-space: nowrap;
 }
 
 .fact-block {
-  margin-top: 3.5rem;
+  margin-top: 58px;                            /* tab top = 3210 */
 }
 
 .fact-tab {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  height: 40px;
-  margin: 0 auto -20px;
-  background: #354463;
-  color: #ffffff;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 17px;
-  letter-spacing: 0.56px;
-  text-align: center;
-  text-transform: uppercase;
-  opacity: 1;
+  margin: 0 auto -18px;
+  background: var(--navy);
+  color: var(--white);
 }
 
 .fact-cards {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .fact-card {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 312px;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  column-gap: 16px;
   min-height: 136px;
-  margin: 0 auto;
-  padding: 1.75rem 1rem 0.875rem;
-  background: #ffffff;
-  color: #354463;
-}
-
-.fact-cards .fact-card:not(:first-child) {
-  padding-top: 0.875rem;
+  padding: 31px 32px 27px;
+  background: var(--white);
+  color: var(--navy);
 }
 
 .fact-copy {
   min-width: 0;
-  flex: 1;
-  text-align: left;
 }
 
 .fact-stat {
-  min-height: 22px;
-  margin: 0 0 0.25rem;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  margin-bottom: 10px;
   font-size: 22px;
   font-weight: 700;
   line-height: 28px;
-  letter-spacing: 0px;
-  text-align: left;
-  opacity: 1;
 }
 
 .fact-text {
-  width: 198px;
-  max-width: 100%;
-  min-height: 34px;
-  margin: 0;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  max-width: 198px;
   font-size: 14px;
   font-weight: 300;
-  line-height: 18px;
+  line-height: 20px;
   letter-spacing: -0.14px;
-  text-align: left;
-  opacity: 1;
 }
 
 .fact-share {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  gap: 24px;
+  align-self: start;
+  margin-top: -7px;                            /* circles start 24px from card top */
 }
 
 .share-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: #c1f7d5;
-  text-decoration: none;
+  background: var(--mint);
 }
 
 .share-btn img {
-  display: block;
   width: 16px;
   height: 13px;
   object-fit: contain;
 }
 
-/* Stories Section */
+/* =====================================================================
+   STORIES  (3856 - 4696)
+   ===================================================================== */
 .stories-section {
-  position: relative;
-  padding: 2.5rem 2rem 3.5rem;
-  background: #ffffff;
-  color: #ffffff;
-}
-
-.story-card {
-  position: relative;
-  width: 312px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
+  padding: 36px var(--gutter) 72px;
+  background: var(--white);
 }
 
 .story-tab {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 158px;
-  min-height: 40px;
   margin: 0 auto -20px;
-  padding: 0.5rem 0.75rem;
-  background: #354463;
-  color: #ffffff;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 17px;
-  letter-spacing: 0.56px;
-  text-align: center;
-  text-transform: uppercase;
-  opacity: 1;
+  background: var(--navy);
+  color: var(--white);
 }
 
 .story-photo-wrap {
   position: relative;
   z-index: 1;
-  width: 312px;
-  max-width: 100%;
-  height: 312px;
-  margin: 0 auto 29px;
-  background: #354463;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 32px;
   overflow: hidden;
+  background: var(--navy);
 }
 
 .story-photo-wrap img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  opacity: 1;
 }
 
 .story-quote {
-  width: 312px;
-  max-width: 100%;
   min-height: 296px;
-  margin: 0 auto;
-  padding: 29px 32px 24px;
-  background: #354463;
-  color: #ffffff;
+  padding: 26px 32px 36px;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
 }
 
 .story-quote p {
-  width: 248px;
-  max-width: 100%;
-  min-height: 203px;
-  margin: 0 auto;
-  color: #ffffff;
-  font-family: Helvetica, Arial, sans-serif;
   font-size: 22px;
   font-weight: 700;
   line-height: 28px;
-  letter-spacing: 0px;
-  text-align: center;
-  opacity: 1;
 }
 
 .story-quote footer {
-  width: 248px;
-  max-width: 100%;
-  min-height: 18px;
-  margin: 20px auto 0;
-  color: #ffffff;
-  font-family: Helvetica, Arial, sans-serif;
+  margin-top: 25px;
   font-size: 11px;
   font-weight: 400;
   line-height: 13px;
   letter-spacing: 0.44px;
-  text-align: center;
   text-transform: uppercase;
-  opacity: 1;
 }
 
 .story-read-more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 156px;
-  max-width: 100%;
-  height: 40px;
-  margin: 9px auto 0;
-  padding: 0;
-  border-radius: 100px;
-  background: #c1f7d5;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0px;
-  text-decoration: none;
-  opacity: 1;
+  margin: 32px auto 0;
+  font-size: 18px;
+  line-height: 22px;
 }
 
-/* Event & Latest News Section */
+/* =====================================================================
+   EVENT + LATEST NEWS  (4696 - 6408)
+   ===================================================================== */
 .event-section {
-  position: relative;
-  padding: 2.5rem 2rem 3.5rem;
-  background: #354463;
-  color: #ffffff;
+  padding: 61px var(--gutter) 55px;
+  background: var(--navy);
+  color: var(--white);
   text-align: center;
-}
-
-.event-inner {
-  width: 312px;
-  max-width: 100%;
-  margin: 0 auto;
 }
 
 .event-heading {
-  width: 312px;
-  max-width: 100%;
-  min-height: 186px;
-  margin: 0 auto;
-  color: #ffffff;
-  font-family: "Flood Std", "flood-std", "Permanent Marker", cursive;
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 46px;
-  letter-spacing: 0px;
-  text-align: center;
-  text-transform: uppercase;
-  opacity: 1;
-}
-
-.event-card {
-  position: relative;
-  width: 312px;
-  max-width: 100%;
-  margin: 2rem auto 0;
+  margin-bottom: 63px;                         /* first tab top = 5004 */
+  color: var(--white);
 }
 
 .event-card + .event-card {
-  margin-top: 3.5rem;
+  margin-top: 75px;
 }
 
 .event-tab {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  min-height: 40px;
   margin: 0 auto -20px;
-  padding: 0.5rem 0.75rem;
-  background: #ffffff;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 17px;
-  letter-spacing: 0.56px;
-  text-align: center;
-  text-transform: uppercase;
-  opacity: 1;
+  background: var(--white);
+  color: var(--navy);
 }
 
 .event-photo-wrap {
   position: relative;
   z-index: 1;
-  width: 312px;
-  max-width: 100%;
-  height: 312px;
-  margin: 0 auto;
-  background: #354463;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: var(--navy);
 }
 
 .event-photo-wrap img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
   opacity: 0.76;
 }
 
-.event-body {
-  padding-top: 2rem;
-}
-
 .event-title {
-  width: 313px;
-  max-width: 100%;
-  min-height: 66px;
-  margin: 0 auto;
-  color: #ffffff;
-  font-family: Helvetica, Arial, sans-serif;
+  margin-top: 27px;
   font-size: 22px;
   font-weight: 700;
   line-height: 28px;
-  letter-spacing: 0px;
-  text-align: center;
-  opacity: 1;
 }
 
 .event-description {
-  width: 313px;
-  max-width: 100%;
-  min-height: 128px;
-  margin: 1.5rem auto 0;
-  color: #ffffff;
-  font-family: Helvetica, Arial, sans-serif;
+  max-width: 276px;
+  margin: 34px auto 0;
   font-size: 14px;
   font-weight: 300;
   line-height: 20px;
   letter-spacing: -0.14px;
-  text-align: center;
-  opacity: 1;
 }
 
 .event-read-more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 156px;
-  max-width: 100%;
-  height: 40px;
-  margin: 1.5rem auto 0;
-  padding: 0;
-  border-radius: 100px;
-  background: #c1f7d5;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  margin: 28px auto 0;
   font-size: 18px;
-  font-weight: 700;
   line-height: 22px;
-  letter-spacing: 0px;
-  text-decoration: none;
-  opacity: 1;
 }
 
-/* Newsletter Section */
+/* =====================================================================
+   NEWSLETTER  (6408 - 6624)
+   ===================================================================== */
 .newsletter-section {
-  width: 100%;
-  min-height: 216px;
-  padding: 2.25rem 2rem;
-  background: #c1f7d5;
-  color: #354463;
-}
-
-.newsletter-inner {
-  width: 322px;
-  max-width: 100%;
-  margin: 0 auto;
+  padding: 33px var(--gutter) 32px;
+  background: var(--mint);
+  color: var(--navy);
 }
 
 .newsletter-heading {
-  width: 322px;
-  max-width: 100%;
-  min-height: 78px;
-  margin: 0 0 1.375rem;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  width: calc(100% + 10px);                    /* design text runs 3px past the column */
+  margin-bottom: 27px;
   font-size: 22px;
   font-weight: 700;
   line-height: 28px;
-  letter-spacing: 0px;
-  text-align: left;
-  opacity: 1;
 }
 
 .newsletter-form {
   display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  width: 100%;
+  gap: 8px;
 }
 
 .newsletter-input {
   flex: 1 1 auto;
   min-width: 0;
   height: 40px;
-  padding: 0 1rem;
+  padding: 0 16px;
   border: 0;
   border-radius: 100px;
-  background: #ffffff;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 300;
   line-height: 17px;
   letter-spacing: -0.14px;
-  outline: none;
 }
 
 .newsletter-input::placeholder {
-  color: #354463;
-  opacity: 0.7;
+  color: var(--navy);
+  opacity: 0.8;
 }
 
 .newsletter-submit {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 112px;
+  flex: 0 0 112px;
   height: 40px;
-  padding: 0 1.125rem;
+  padding: 0;
   border: 0;
   border-radius: 100px;
-  background: #354463;
-  color: #c1f7d5;
-  font-family: Helvetica, Arial, sans-serif;
+  background: var(--navy);
+  color: var(--mint);
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 700;
   line-height: 19px;
-  letter-spacing: 0px;
   cursor: pointer;
 }
 
-/* Site Footer */
+/* =====================================================================
+   FOOTER  (6624 - 7224)
+   ===================================================================== */
 .site-footer {
-  width: 100%;
-  min-height: 600px;
-  padding: 4.25rem 2rem 3.5rem;
-  background: #ffffff;
-  color: #354463;
-}
-
-.footer-inner {
-  width: 312px;
-  max-width: 100%;
-  margin: 0 auto;
+  padding: 65px var(--gutter) 61px;
+  background: var(--white);
+  color: var(--navy);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 94px minmax(0, 1fr);
-  column-gap: 4.125rem;
-  row-gap: 3.125rem;
+  grid-template-columns: 160px minmax(0, 1fr);  /* 2nd column at x = 192 */
+  row-gap: 73px;
   align-items: start;
 }
 
 .footer-brand {
-  width: 94px;
-  min-height: 62px;
-  margin: 0;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 22px;
-  letter-spacing: 0px;
-  text-align: left;
-}
-
-.footer-contact {
-  width: 126px;
-  max-width: 100%;
-  text-align: left;
 }
 
 .footer-heading {
-  margin: 0 0 0.5625rem;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
+  margin-bottom: 6px;
   font-size: 11px;
   font-weight: 400;
   line-height: 13px;
   letter-spacing: 0.44px;
-  text-align: left;
   text-transform: uppercase;
 }
 
+.footer-contact .footer-heading {
+  margin-bottom: 8px;
+}
+
 .footer-address {
-  margin: 0;
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-style: normal;
   font-weight: 300;
   line-height: 20px;
   letter-spacing: -0.14px;
-  text-align: left;
-}
-
-.footer-nav {
-  text-align: left;
 }
 
 .footer-links {
-  margin: 0;
-  padding: 0;
   list-style: none;
 }
 
 .footer-links a {
-  color: #354463;
-  font-family: Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 300;
   line-height: 24px;
   letter-spacing: -0.14px;
-  text-align: left;
   text-decoration: underline;
 }
 
 .footer-slogan {
-  width: 181px;
-  max-width: 100%;
-  min-height: 136px;
-  margin: 2.5rem 0 0 auto;
-  color: #354463;
-  font-family: "Flood Std", "flood-std", "Permanent Marker", cursive;
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 46px;
-  letter-spacing: 0px;
+  margin-top: 45px;
+  color: var(--navy);
   text-align: right;
-  text-transform: uppercase;
-  opacity: 1;
 }
 
-@media (max-width: 22.5rem) {
-  .site-header {
-    column-gap: 1.5rem;
-    padding-right: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .issue-tab {
-    margin-top: 6.25rem;
-  }
-
-  .issue-card {
-    width: calc(100% - 2rem);
-    margin: 0 1rem 3.5rem;
-    padding: 2.5rem 0.75rem 1.75rem;
-  }
-
-  .issue-card h3 {
-    font-size: 1.1875rem;
-    line-height: 1.5rem;
-  }
-
-  .issue-card a {
-    width: 100%;
-    margin-top: 1.25rem;
-  }
-
-  .action-strip {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.5rem;
-    padding-right: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .action-item h3 {
-    font-size: 1.125rem;
-    line-height: 1.375rem;
-  }
-
-  .action-item p {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .what-we-do {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .initiative-content {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .did-you-know-inner {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .did-you-know-heading {
-    font-size: 38px;
-    line-height: 40px;
-  }
-
-  .did-you-know-cta {
-    margin-left: 0;
-  }
-
-  .fact-card {
-    padding-right: 0.75rem;
-    padding-left: 0.75rem;
-  }
-
-  .stories-section {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .story-photo-wrap {
-    height: auto;
-    aspect-ratio: 1 / 1;
-    margin-bottom: 24px;
-  }
-
-  .story-quote {
-    padding: 24px 16px 24px;
-  }
-
-  .story-quote p {
-    font-size: 20px;
-    line-height: 26px;
-  }
-
-  .event-section {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .event-heading {
-    font-size: 38px;
-    line-height: 40px;
-  }
-
-  .event-photo-wrap {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
-  .event-title {
-    font-size: 20px;
-    line-height: 26px;
-  }
-
-  .newsletter-section {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .newsletter-form {
-    gap: 0.5rem;
-  }
-
-  .newsletter-submit {
-    min-width: 102px;
-    padding: 0 0.875rem;
-    font-size: 15px;
-  }
-
-  .site-footer {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .footer-grid {
-    column-gap: 2rem;
-  }
-
-  .footer-slogan {
-    font-size: 38px;
-    line-height: 40px;
-  }
-}
-
-/* Tablet View (768px) */
+/* =====================================================================
+   TABLET  (768px and up)  -  artboard 768 x 6272
+   Content column = 640px, centred. Backgrounds stay full width.
+   ===================================================================== */
 @media (min-width: 48rem) {
+  :root {
+    --min-gutter: 64px;
+    --gutter: max(64px, calc((100% - 640px) / 2));
+  }
+
+  .br-tablet {
+    display: inline;
+  }
+
+  .br-mobile {
+    display: none;
+  }
+
+  /* ---------- Header (0 - 128) ---------- */
   .site-header {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    align-items: start;
-    column-gap: 1.5rem;
-    row-gap: 0.5625rem;
-    width: 100%;
-    min-height: 8rem; /* 128px */
-    padding: 1.25rem 4rem 0.75rem; /* 20px top, 64px left/right */
-    background: #ffffff;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 15px;
+    padding: 17px var(--gutter) 16px;
   }
 
   .site-title {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    width: 10rem; /* 160px */
-    min-height: 3.9375rem; /* 63px */
-    margin: 0;
-    font-size: 1.375rem; /* 22px */
-    font-weight: 700;
-    line-height: 1.75rem; /* 28px */
-    letter-spacing: 0;
-    color: #354463;
+    margin-top: 0;
+    font-size: 22px;
+    line-height: 28px;
   }
 
   .site-nav {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 2.3125rem; /* ~37px spacing between links */
+    display: grid;
+    grid-template-columns: 94px 120px auto;     /* links at x = 66 / 160 / 280 */
+    justify-content: start;
+    gap: 0;
+    margin-left: 2px;
   }
 
   .site-nav a {
-    font-size: 1rem; /* 16px */
-    font-weight: 300;
-    line-height: 1.5rem; /* 24px */
-    letter-spacing: -0.01rem;
-    color: #354463;
-    text-decoration: none;
-    white-space: nowrap;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.16px;
   }
 
+  /* Reset the mobile grid placement, otherwise the absolute position is
+     measured from the nav row instead of the whole header. */
   .donate-button {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    align-self: start;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 8.75rem; /* 140px */
-    height: 3rem; /* 48px */
-    margin-top: 1.25rem; /* 20px + 20px = 40px from top */
-    padding: 0 1rem;
-    border-radius: 6.25rem; /* 100px */
-    background: #c1f7d5;
-    color: #354463;
-    font-size: 1.125rem; /* 18px */
-    font-weight: 700;
-    line-height: 1.375rem; /* 22px */
-    letter-spacing: 0;
-    text-decoration: none;
-    white-space: nowrap;
+    grid-column: auto;
+    grid-row: auto;
+    position: absolute;
+    top: 50%;                                   /* vertically centred (design: y 40-88 in a 128px header) */
+    right: var(--gutter);
+    width: 140px;
+    height: 48px;
+    transform: translateY(-50%);
   }
 
-  /* ===== Hero ===== */
+  /* ---------- Hero (128 - 816) ---------- */
   .hero {
-    display: flow-root;
-    min-height: 43rem; /* 688px */
-    padding-bottom: 5rem; /* 80px space below issue card */
-  }
-
-  .hero picture {
-    height: 43rem; /* 688px */
-  }
-
-  .hero picture img {
-    height: 100%;
-    opacity: 0.76;
+    padding-bottom: 80px;
   }
 
   .hero-slogan {
-    width: 11.3125rem; /* 181px */
-    min-height: 8.5rem; /* 136px */
-    margin: 0;
-    padding-top: 4.3125rem; /* 69px */
-    padding-left: 4rem; /* 64px */
-    font-size: 2.75rem; /* 44px */
-    line-height: 2.875rem; /* 46px */
+    padding-top: 61px;
   }
 
   .issue-tab {
-    width: 9.75rem; /* 156px */
-    height: 2.5rem; /* 40px */
-    margin: 4.875rem auto -1.5rem 8rem;
+    width: 156px;
+    margin: 84px 0 -24px calc(var(--gutter) + 64px);   /* tab at x=128, y=411 */
   }
 
   .issue-card {
     align-items: flex-start;
-    width: calc(100% - 8rem); /* 640px at 768px viewport */
-    max-width: 40rem; /* 640px */
-    min-height: 19.3125rem; /* 309px */
-    margin: 0 auto;
-    padding: 3.6875rem 4rem 2.3125rem;
+    padding: 54px 64px 61px;                    /* card = 309px tall */
     text-align: left;
   }
 
   .issue-card h3 {
-    width: 32rem; /* 512px */
-    max-width: 100%;
-    min-height: 8.625rem; /* 138px */
-    font-size: 2.25rem; /* 36px */
-    font-weight: 700;
-    line-height: 2.875rem; /* 46px */
-    letter-spacing: 0;
-  }
-
-  .issue-card h3 br {
-    display: none;
+    max-width: 512px;
+    font-size: 36px;
+    line-height: 46px;
+    text-wrap: wrap;
   }
 
   .issue-card a {
-    width: 23.5rem; /* 376px */
-    max-width: 100%;
-    min-height: 1rem; /* 16px */
-    margin-top: 2rem;
-    margin-left: 0.1875rem; /* 3px */
-    font-size: 1rem; /* 16px */
-    line-height: 1.5rem; /* 24px */
-    letter-spacing: -0.01rem;
+    width: auto;
+    max-width: none;
+    margin: 32px 0 0 3px;
+    font-size: 16px;
+    letter-spacing: -0.16px;
   }
 
   .action-button {
-    bottom: -1.375rem;
-    left: 50%;
-    width: 9.75rem; /* 156px */
-    height: 2.5rem; /* 40px */
-    transform: translateX(-50%);
-    font-size: 0.875rem; /* 14px */
-    line-height: 1.0625rem; /* 17px */
-    letter-spacing: 0.035rem;
+    bottom: -24px;
   }
 
-  /* ===== Action Strip ===== */
+  /* ---------- Take action strip (816 - 1152) ---------- */
   .action-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 4.125rem; /* 66px */
-    row-gap: 3.25rem; /* 52px */
-    min-height: 21rem; /* 336px */
-    padding: 4rem 4rem 3.5rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);   /* 2nd column at x = 448 */
+    column-gap: 64px;
+    row-gap: 50px;
+    padding: 61px var(--gutter) 67px;
   }
 
   .action-item h3 {
-    margin: 0 0 0.75rem; /* 12px */
-    font-size: 1.375rem; /* 22px */
-    font-weight: 700;
-    line-height: 1.75rem; /* 28px */
-    letter-spacing: 0;
+    margin-bottom: 3px;
+    font-size: 22px;
+    line-height: 28px;
   }
 
   .action-item p {
-    max-width: 16rem; /* 256px */
-    font-size: 1rem; /* 16px */
-    font-weight: 300;
-    line-height: 1.5rem; /* 24px */
-    letter-spacing: -0.01rem;
+    max-width: 256px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.16px;
   }
 
-  /* ===== What We Do ===== */
+  /* ---------- What we do (1152 - 2536) ---------- */
   .what-we-do {
-    padding: 4.4375rem 4rem 4rem;
+    padding: 60px var(--gutter) 56px;
     text-align: left;
   }
 
   .what-we-do-badge {
-    width: 10rem; /* 160px */
-    min-height: 2.5rem; /* 40px */
-    margin-top: 0;
-    font-size: 0.875rem;
-    line-height: 1.0625rem;
-    letter-spacing: 0.035rem;
+    margin: 0;
   }
 
   .mission-heading {
-    width: 40rem; /* 640px */
-    max-width: 100%;
-    min-height: 8.75rem; /* 140px */
-    margin: 2rem 0 0;
-    font-size: 2.25rem; /* 36px */
-    font-weight: 700;
-    line-height: 2.875rem; /* 46px */
-    letter-spacing: 0;
-    text-align: left;
+    margin: 27px 0 63px;
+    font-size: 36px;
+    line-height: 46px;
   }
 
-  .initiatives-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem; /* 32px: white box bottom -> next photo top (XD pitch is 344px per card) */
-    margin-top: 3.5rem; /* 56px */
-  }
-
+  /* Photo (288 x 201) on the left, text on the right, white box starts
+     32px below the photo top. Read more sits under the photo. */
   .initiative-card {
-    position: relative;
     display: grid;
-    grid-template-columns: 18rem 1fr; /* 288px photo + text column */
-    /* Fixed rows so nothing shifts:
-       row 1 = 118px (title area), row 2 = 83px (118 + 83 = 201px photo height),
-       row 3 = rest (holds the Read more button) */
-    grid-template-rows: 7.375rem 5.1875rem 1fr;
-    column-gap: 2rem; /* 32px */
-    width: 40rem; /* 640px */
-    max-width: 100%;
-    height: 19.5rem; /* 312px: 32px photo overhang + 280px white box */
-    margin: 0;
-    padding: 0 2.5rem 0 2rem;
+    grid-template-columns: 288px minmax(0, 1fr);
+    grid-template-rows: 146px auto;
+    column-gap: 32px;
+    padding: 0 32px 46px;                       /* card = 312px tall */
     text-align: left;
   }
 
-  .initiative-card::after {
+  .initiative-card::before {
     content: "";
     position: absolute;
-    top: 2rem; /* 32px */
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 32px 0 0;
     z-index: 0;
-    background: #ffffff;
+    background: var(--white);
   }
 
   .initiative-photo-wrap {
     grid-column: 1;
-    grid-row: 1 / 3;
-    position: relative;
-    z-index: 2;
-    width: 18rem; /* 288px */
-    max-width: none;
-    height: 12.5625rem; /* 201px */
+    grid-row: 1 / span 2;
+    align-self: start;
+    height: 201px;
     margin: 0;
-    background: #354463;
   }
 
-  .initiative-photo-wrap img {
-    width: 100%;
-    height: 12.5625rem; /* 201px */
-    opacity: 0.76;
-  }
-
-  /* h3, p and link become direct grid items of .initiative-card */
   .initiative-content {
     display: contents;
   }
 
   .initiative-content h3 {
+    position: relative;
+    z-index: 1;
     grid-column: 2;
     grid-row: 1;
-    position: relative;
-    z-index: 2;
-    width: 9rem; /* 144px */
-    max-width: 100%;
-    min-height: 3.125rem; /* 50px */
-    margin: 4.25rem 0 0; /* 68px from card top = 36px inside the white box */
-    font-size: 1.375rem; /* 22px */
-    font-weight: 700;
-    line-height: 1.75rem; /* 28px */
-    letter-spacing: 0;
+    align-self: start;
+    max-width: 144px;
+    margin: 65px 0 0;
+    font-size: 22px;
+    line-height: 28px;
   }
 
   .initiative-content p {
-    grid-column: 2;
-    grid-row: 2 / 4;
     position: relative;
-    z-index: 2;
-    width: 15.375rem; /* 246px */
-    max-width: 100%;
-    min-height: 7rem; /* 112px */
-    margin: 2rem 0 0; /* 32px below title */
-    font-size: 1rem; /* 16px */
-    font-weight: 300;
-    line-height: 1.5rem; /* 24px */
-    letter-spacing: -0.01rem;
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 248px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.16px;
     text-align: left;
   }
 
-  /* Read more: 156x40 pill, x=220 (right edge 8px inside the photo's right edge),
-     23px below the photo bottom */
   .initiative-link {
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: end;
-    align-self: start;
     position: relative;
     z-index: 2;
-    width: 9.75rem; /* 156px */
-    height: 2.5rem; /* 40px */
-    min-height: 2.5rem;
-    margin: 1.4375rem 0.5rem 0 0; /* 23px top, 8px right */
-    padding: 0 1rem;
-    border-radius: 6.25rem; /* 100px */
-    font-size: 1.125rem; /* 18px */
-    line-height: 1.375rem; /* 22px */
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    justify-self: end;
+    width: 156px;
+    margin: 78px 8px 0 0;
+    font-size: 18px;
+    line-height: 22px;
   }
 
-  /* ===== Did You Know ===== */
-  .did-you-know {
-    min-height: 52rem; /* ~832px: 64 top + 704 cards + 64 bottom */
+  /* ---------- Did you know (2536 - 3369) ---------- */
+  .did-you-know-inner {
+    display: grid;
+    grid-template-columns: 192px 384px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 64px;
+    align-items: start;
+    padding: 56px var(--gutter) 64px;
   }
 
-  /* @2x background is already green-tinted in the design, show it at full strength */
   .did-you-know-bg {
     opacity: 1;
     object-position: center bottom;
   }
 
-  /* 192px heading column + 384px card column, 64px gap, 64px side padding */
-  .did-you-know-inner {
-    display: grid;
-    grid-template-columns: 12rem 24rem; /* 192px | 384px (cards start at x=320) */
-    grid-template-rows: auto auto 1fr;
-    column-gap: 4rem; /* 64px */
-    align-items: start;
-    max-width: 48rem;
-    margin: 0 auto;
-    padding: 4rem; /* 64px */
-  }
-
   .did-you-know-heading {
     grid-column: 1;
     grid-row: 1;
-    width: 12rem; /* 192px -> CLIMATE / CHANGE / IS A / HUNGER / ISSUE. */
-    min-height: 14.375rem; /* 5 lines x 46px = 230px */
-    font-size: 2.75rem; /* 44px */
-    line-height: 2.875rem; /* 46px */
   }
 
   .did-you-know-cta {
     grid-column: 1;
     grid-row: 2;
-    justify-self: start;
-    width: 9.75rem; /* ~156px */
-    height: 2.5rem; /* 40px */
-    min-height: 2.5rem;
-    margin: 1.375rem 0 0; /* 22px below heading */
+    width: 156px;
+    margin-top: 32px;                           /* button top = 2854 */
     padding: 0;
+    justify-content: center;
   }
 
   .fact-block {
     grid-column: 2;
     grid-row: 1 / -1;
-    margin-top: 0;
+    margin-top: -12px;                          /* tab pokes 12px above the heading */
   }
 
-  /* Tab overlaps first card by 20px, aligned with card text (x=352) */
   .fact-tab {
-    width: 10rem; /* 160px */
-    height: 2.5rem; /* 40px */
-    margin: 0 0 -1.25rem 2rem;
+    margin: 0 0 -19px 33px;
   }
 
   .fact-cards {
-    gap: 2rem; /* 32px */
+    gap: 32px;
   }
 
   .fact-card {
-    width: 24rem; /* 384px */
-    height: 9.5rem; /* 152px */
-    min-height: 9.5rem;
-    margin: 0;
-    padding: 0 2rem; /* 32px left and right */
-    gap: 1rem;
-    align-items: center;
-  }
-
-  /* cancel the mobile rule that changes padding-top on cards 2-4 */
-  .fact-cards .fact-card:not(:first-child) {
-    padding-top: 0;
-  }
-
-  .fact-copy {
-    flex: 1;
+    min-height: 152px;
+    padding: 29px 32px 32px;
   }
 
   .fact-stat {
-    min-height: 0;
-    margin: 0 0 0.75rem; /* 12px */
-    font-size: 2.25rem; /* 36px */
-    line-height: 2.25rem;
-    letter-spacing: 0;
+    margin-bottom: 7px;
+    font-size: 36px;
+    line-height: 36px;
   }
 
   .fact-text {
-    width: 14rem; /* 224px */
-    min-height: 2.75rem; /* 44px = 2 lines */
-    font-size: 1rem; /* 16px */
-    line-height: 1.375rem; /* 22px */
-    letter-spacing: -0.01rem;
+    max-width: 224px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.16px;
   }
 
   .fact-share {
-    gap: 1.625rem; /* 26px between circles */
+    margin-top: 3px;                            /* circles start 32px from card top */
   }
 
-  .share-btn {
-    width: 2rem; /* 32px */
-    height: 2rem;
-  }
-
-  .share-btn img {
-    width: 16px;
-    height: 13px;
-  }
-
-  /* ===== Stories (XD group: 640 x 880 at x=64) ===== */
-  /* Section 768 x 999: 47px above the group, 72px below (47 + 880 + 72 = 999) */
+  /* ---------- Stories (3369 - 4368) ---------- */
   .stories-section {
-    padding: 2.9375rem 4rem 4.5rem;
+    padding: 47px var(--gutter) 72px;
   }
 
-  .story-card {
-    width: 40rem; /* 640px */
-    max-width: 100%;
-    margin: 0 auto;
-    text-align: left;
-  }
-
-  /* Tab: 160 x 40, 64px in from the card's left edge, overlaps the photo by 23px */
   .story-tab {
-    width: 10rem; /* 160px */
-    min-height: 2.5rem; /* 40px */
-    height: 2.5rem;
-    margin: 0 0 -1.4375rem 4rem; /* photo top ends up 17px below the card top */
-    padding: 0;
+    margin: 0 0 -23px 64px;
   }
 
-  /* Photo: 576 x 568 at the card's left edge */
   .story-photo-wrap {
-    width: 36rem; /* 576px */
+    width: 576px;
     max-width: 100%;
-    height: 35.5rem; /* 568px */
-    margin: 0 0 -4rem; /* quote box slides 64px over the photo bottom */
+    height: 568px;
+    aspect-ratio: auto;
+    margin: 0 0 -64px;                          /* quote box overlaps photo by 64px */
   }
 
-  /* Quote box: 576 x 287, 64px in from the left, sits on top of the photo */
   .story-quote {
     position: relative;
     z-index: 2;
-    width: 36rem; /* 576px */
-    max-width: calc(100% - 4rem);
-    min-height: 0;
-    height: 17.9375rem; /* 287px */
-    margin: 0 0 2rem 4rem; /* 32px gap to Read more */
-    padding: 3.8125rem 0 0 4rem; /* 61px top, 64px left */
+    min-height: 287px;
+    margin: 0 0 32px 64px;
+    padding: 58px 29px 61px 64px;
     text-align: left;
   }
 
   .story-quote p {
-    width: 30.5625rem; /* 489px */
-    max-width: 100%;
-    min-height: 0;
-    margin: 0;
-    font-size: 1.375rem; /* 22px */
-    line-height: 1.75rem; /* 28px */
-    text-align: left;
+    max-width: 486px;
   }
 
   .story-quote footer {
-    width: 100%;
-    min-height: 0;
-    margin: 2.25rem 0 0; /* 36px below the quote text */
-    font-size: 0.875rem; /* 14px */
-    line-height: 1.0625rem; /* 17px */
-    letter-spacing: 0.035rem; /* 0.56px */
-    text-align: left;
+    margin-top: 39px;
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: 0.56px;
   }
 
-  /* Read more: 156 x 40, aligned with the quote box's left edge */
   .story-read-more {
-    width: 9.75rem; /* 156px */
-    height: 2.5rem; /* 40px */
-    margin: 0 0 0 4rem;
-    font-size: 1.125rem; /* 18px */
-    line-height: 1.375rem; /* 22px */
+    margin: 0 0 0 64px;
   }
 
-  /* ===== Event & Latest News (XD section: 768 x 1225) =====
-     67 top + 92 heading + 57 gap + 451 event + 77 gap + 409 news + 72 bottom = 1225 */
+  /* ---------- Event + latest news (4368 - 5593) ---------- */
   .event-section {
-    padding: 4.1875rem 4rem 4.5rem; /* 67px top, 64px sides, 72px bottom */
+    padding: 59px var(--gutter) 72px;
     text-align: left;
-  }
-
-  .event-inner {
-    width: 40rem; /* 640px */
-    max-width: 100%;
-    margin: 0 auto;
   }
 
   .event-heading {
-    width: 100%;
-    min-height: 0;
-    margin: 0 0 3.5625rem; /* 57px to the first card */
-    text-align: left;
+    margin-bottom: 65px;                        /* photo top = 4584 */
   }
 
-  /* hide the 1st and 3rd <br> so it reads on two lines:
-     LET'S TAKE ACTION NOW / TO SAVE THE FUTURE. */
-  .event-heading br:nth-of-type(odd) {
-    display: none;
-  }
-
-  /* Card = 2 columns. Event: photo left, text right. Latest news: text left, photo right. */
   .event-card {
     display: grid;
-    grid-template-columns: 18rem 18rem; /* 288px | 288px */
-    column-gap: 4rem; /* 64px -> text column starts at x=416 */
+    grid-template-columns: 288px 288px;
+    column-gap: 64px;                           /* text column at x = 416 */
     align-items: start;
-    justify-items: start;
-    width: 100%;
-    margin: 0;
   }
 
-  /* Latest news: 292px text column, 60px gap, 288px photo at x=416 */
   .event-card + .event-card {
-    grid-template-columns: 18.25rem 18rem;
-    column-gap: 3.75rem; /* 60px */
-    margin-top: 4.8125rem; /* 77px after the event card */
+    grid-template-columns: 292px 288px;         /* text left, photo right */
+    column-gap: 60px;
+    margin-top: 77px;
   }
 
-  /* title, description and button become direct grid items */
   .event-body {
     display: contents;
   }
 
   .event-photo-wrap {
     grid-column: 1;
-    grid-row: 1 / 5;
-    width: 18rem; /* 288px */
-    height: 18rem; /* 288px */
-    margin: 0;
+    grid-row: 1 / span 5;
+    width: 288px;
+    height: 288px;
+    aspect-ratio: auto;
   }
 
   .event-tab {
     grid-column: 2;
     grid-row: 1;
-    width: 10rem; /* 160px */
-    height: 2.5rem; /* 40px */
-    min-height: 2.5rem;
     margin: 0;
-    padding: 0;
   }
 
   .event-title {
     grid-column: 2;
     grid-row: 2;
-    width: 13.5rem; /* 216px -> 3 lines */
-    min-height: 6.75rem; /* 3 lines x 36px */
-    margin: 2.25rem 0 0; /* 36px below the tab */
-    font-size: 1.75rem; /* 28px */
-    line-height: 2.25rem; /* 36px */
-    text-align: left;
+    margin: 32px 0 0;
+    font-size: 28px;
+    line-height: 36px;
   }
 
   .event-description {
     grid-column: 2;
     grid-row: 3;
-    width: 17.5rem; /* 280px */
-    min-height: 10.5rem; /* 7 lines x 24px */
-    margin: 1.5625rem 0 0; /* 25px below the title */
-    font-size: 1rem; /* 16px */
-    line-height: 1.5rem; /* 24px */
-    letter-spacing: -0.01rem;
-    text-align: left;
+    max-width: 280px;
+    margin: 24px 0 0;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.16px;
   }
 
   .event-read-more {
     grid-column: 2;
     grid-row: 4;
-    width: 9.75rem; /* 156px */
-    height: 2.5rem; /* 40px */
-    margin: 2.125rem 0 0; /* 34px below the description */
-    font-size: 1.125rem; /* 18px */
-    line-height: 1.375rem; /* 22px */
+    margin: 38px 0 0;
   }
 
-  /* --- Latest news (second card): text in column 1, photo in column 2 --- */
+  /* Latest news: text in the left column, photo in the right column */
   .event-card + .event-card .event-photo-wrap {
     grid-column: 2;
   }
@@ -1745,125 +1136,151 @@ body {
     grid-column: 1;
   }
 
-  .event-card + .event-card .event-title {
-    width: 17.875rem; /* 286px -> 2 lines */
-    min-height: 4.5rem; /* 2 lines x 36px */
-  }
-
   .event-card + .event-card .event-description {
-    width: 18.25rem; /* 292px */
+    max-width: 292px;
   }
 
   .event-card + .event-card .event-read-more {
-    margin-top: 1.75rem; /* 28px */
+    margin-top: 32px;
   }
 
-  /* ===== Newsletter (XD section: 768 x 255) =====
-     61 top + 56 heading + 35 gap + 40 form + 63 bottom = 255 */
+  /* ---------- Newsletter (5593 - 5848) ---------- */
   .newsletter-section {
-    min-height: 15.9375rem; /* 255px */
-    padding: 3.8125rem 4rem 3.9375rem; /* 61px top, 64px sides, 63px bottom */
-  }
-
-  .newsletter-inner {
-    width: 40rem; /* 640px */
-    max-width: 100%;
+    padding: 58px var(--gutter) 63px;
   }
 
   .newsletter-heading {
-    width: 28rem; /* 448px -> 2 lines */
-    min-height: 0;
-    margin: 0 0 2.1875rem; /* 35px to the form */
+    width: 448px;
+    max-width: 100%;
+    margin-bottom: 38px;
   }
 
-  /* input 448 + gap 32 + button 160 = 640 */
   .newsletter-form {
-    gap: 2rem; /* 32px */
+    gap: 32px;
   }
 
   .newsletter-input {
-    padding: 0 1.5rem; /* 24px */
-    font-size: 1rem; /* 16px */
-    line-height: 1.5rem;
-    letter-spacing: -0.01rem;
+    padding: 0 24px;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.16px;
   }
 
   .newsletter-submit {
-    width: 10rem; /* 160px */
-    min-width: 10rem;
-    padding: 0;
-    font-size: 1.125rem; /* 18px */
-    line-height: 1.375rem; /* 22px */
+    flex-basis: 160px;
+    font-size: 18px;
+    line-height: 22px;
   }
 
-  /* ===== Footer (XD section: 768 x 432) =====
-     60 top + 175 (row 1) + 138 slogan + 59 bottom = 432 */
+  /* ---------- Footer (5848 - 6272) ---------- */
   .site-footer {
-    min-height: 27rem; /* 432px */
-    padding: 3.75rem 4rem 3.6875rem; /* 60px top, 64px sides, 59px bottom */
+    padding: 57px var(--gutter) 59px;
   }
 
-  /* 3 columns at x=64 / 288 / 512 */
   .footer-inner {
     display: grid;
-    grid-template-columns: 14rem 14rem 12rem; /* 224px | 224px | 192px */
-    grid-template-rows: 10.9375rem auto; /* row 2 starts 235px below the footer top */
+    grid-template-columns: 224px 224px 192px;   /* columns at x = 64 / 288 / 512 */
+    row-gap: 67px;
     align-items: start;
-    justify-items: start;
-    width: 40rem; /* 640px */
-    max-width: 100%;
   }
 
-  /* brand, contact, follow, learn more and the slogan all sit in one grid */
   .footer-grid {
     display: contents;
   }
 
-  /* two lines: The Green / Trees Initiative */
   .footer-brand {
     grid-column: 1;
     grid-row: 1;
-    width: 10rem; /* 160px */
-    min-height: 0;
-    font-size: 1.375rem; /* 22px */
-    line-height: 1.75rem; /* 28px */
-  }
-
-  .footer-brand br:nth-of-type(2) {
-    display: none;
+    font-size: 22px;
+    line-height: 28px;
   }
 
   .footer-contact {
     grid-column: 2;
     grid-row: 1;
-    width: 7.875rem; /* 126px */
-    margin-top: 0.375rem; /* heading 6px lower than the Follow us heading */
+    margin-top: 7.5px;
   }
 
-  /* Follow us */
-  .footer-contact + .footer-nav {
+  .footer-contact + .footer-nav {              /* Follow us */
     grid-column: 3;
     grid-row: 1;
+    margin-top: 1.5px;
   }
 
-  /* Learn more */
-  .footer-nav + .footer-nav {
+  .footer-nav + .footer-nav {                  /* Learn more */
     grid-column: 2;
     grid-row: 2;
-    margin-top: 0.4375rem; /* 7px */
   }
 
   .footer-slogan {
     grid-column: 3;
     grid-row: 2;
-    width: 11.3125rem; /* 181px */
-    min-height: 0;
-    margin: 0;
+    margin: -13px 0 0;
     text-align: left;
   }
 }
 
+/* =====================================================================
+   VERY SMALL PHONES (320 - 360px)
+   ===================================================================== */
+@media (max-width: 22.5rem) {
+  :root {
+    --min-gutter: 16px;
+  }
 
+  .site-header {
+    grid-template-columns: 144px minmax(0, 1fr);
+  }
+
+  .hero-slogan,
+  .did-you-know-heading,
+  .event-heading,
+  .footer-slogan {
+    font-size: 38px;
+    line-height: 40px;
+  }
+
+  .issue-card {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .action-strip {
+    column-gap: 16px;
+  }
+
+  .initiative-photo-wrap {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+
+  .fact-card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .story-quote {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .story-quote p {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .newsletter-heading {
+    width: 100%;
+  }
+
+  .newsletter-submit {
+    flex-basis: 100px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 136px minmax(0, 1fr);
+  }
+}
 /* =====================================================================
    Line-break helpers
    .br-mobile  -> only breaks on mobile + tablet

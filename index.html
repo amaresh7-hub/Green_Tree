@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#354463">
   <title>The Green Trees Initiative</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- ============ HEADER ============ -->
   <header class="site-header">
     <h1 class="site-title">The Green<br><span>Trees Initiative</span></h1>
     <nav class="site-nav" aria-label="Main navigation">
@@ -18,20 +20,22 @@
   </header>
 
   <main>
-      <section class="hero" id="issue" aria-label="Stop climate change">
-            <picture>
-              <source media="(min-width: 48rem)" srcset="assets/assets/home/annie-spratt-135307-unsplash@2x.png">
-              <img src="assets/assets/home/annie-spratt-135307-unsplash.png" alt="A mother carrying her child outdoors">
-            </picture>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="issue" aria-label="Stop climate change">
+      <picture>
+        <source media="(min-width: 48rem)" srcset="assets/assets/home/annie-spratt-135307-unsplash@2x.png">
+        <img src="assets/assets/home/annie-spratt-135307-unsplash.png" alt="A mother carrying her child outdoors">
+      </picture>
       <h2 class="hero-slogan">#Stop<br>Climate<br>Change</h2>
       <span class="issue-tab">The Issue</span>
       <article class="issue-card">
-        <h3>Climate change poses the <br>biggest threat to women <br>in developing nations.</h3>
+        <h3>Climate change poses the biggest threat to women in developing nations.</h3>
         <a href="#about">Read more about this environmental and social cause</a>
       </article>
       <a class="action-button" href="#action">Take action</a>
     </section>
 
+    <!-- ============ TAKE ACTION STRIP ============ -->
     <section class="action-strip" id="action" aria-label="Take action">
       <article class="action-item" id="learn">
         <h3>Learn</h3>
@@ -51,6 +55,7 @@
       </article>
     </section>
 
+    <!-- ============ WHAT WE DO ============ -->
     <section class="what-we-do" id="about" aria-label="What we do">
       <span class="what-we-do-badge">What we do</span>
       <h2 class="mission-heading">
@@ -64,9 +69,7 @@
           </div>
           <div class="initiative-content">
             <h3>Tree Planting Initiatives</h3>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet.
-            </p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet.</p>
             <a class="initiative-link" href="#about">Read more</a>
           </div>
         </article>
@@ -77,9 +80,7 @@
           </div>
           <div class="initiative-content">
             <h3>Education and Training</h3>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet.
-            </p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet.</p>
             <a class="initiative-link" href="#about">Read more</a>
           </div>
         </article>
@@ -90,22 +91,21 @@
           </div>
           <div class="initiative-content">
             <h3>Advocacy and Campaigning</h3>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet.
-            </p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet.</p>
             <a class="initiative-link" href="#about">Read more</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="did-you-know" id="stories" aria-label="Did you know">
+    <!-- ============ DID YOU KNOW ============ -->
+    <section class="did-you-know" id="facts" aria-label="Did you know">
       <picture>
         <source media="(min-width: 48rem)" srcset="assets/assets/home/did-you-know-background@2x.png">
         <img class="did-you-know-bg" src="assets/assets/home/did-you-know-background.png" alt="Woman working in an agricultural field">
       </picture>
       <div class="did-you-know-inner">
-        <h2 class="did-you-know-heading">Climate<br> Change<br class="br-desktop"> Is a<br class="br-mobile"> Hunger<br> Issue.</h2>
+        <h2 class="did-you-know-heading">Climate<br>Change<br class="br-tablet"> Is a<br>Hunger<br>Issue.</h2>
         <a class="did-you-know-cta" href="#action">Take action today</a>
 
         <div class="fact-block">
@@ -117,13 +117,9 @@
                 <p class="fact-stat">3 out of 4</p>
                 <p class="fact-text">People living in poverty depend on agriculture for survival.</p>
               </div>
-              <div class="fact-share" aria-label="Share this fact">
-                <a class="share-btn" href="#share" aria-label="Share on Twitter">
-                  <img src="assets/assets/home/iconmonstr-twitter-1.png" alt="">
-                </a>
-                <a class="share-btn" href="#share" aria-label="Share on Facebook">
-                  <img src="assets/assets/home/iconmonstr-facebook-1.png" alt="">
-                </a>
+              <div class="fact-share" role="group" aria-label="Share this fact">
+                <a class="share-btn" href="#share" aria-label="Share on Twitter"><img src="assets/assets/home/iconmonstr-twitter-1.png" alt=""></a>
+                <a class="share-btn" href="#share" aria-label="Share on Facebook"><img src="assets/assets/home/iconmonstr-facebook-1.png" alt=""></a>
               </div>
             </article>
 
@@ -132,13 +128,9 @@
                 <p class="fact-stat">100 million +</p>
                 <p class="fact-text">People living in poverty due to climate change by 2030</p>
               </div>
-              <div class="fact-share" aria-label="Share this fact">
-                <a class="share-btn" href="#share" aria-label="Share on Twitter">
-                  <img src="assets/assets/home/iconmonstr-twitter-1.png" alt="">
-                </a>
-                <a class="share-btn" href="#share" aria-label="Share on Facebook">
-                  <img src="assets/assets/home/iconmonstr-facebook-1.png" alt="">
-                </a>
+              <div class="fact-share" role="group" aria-label="Share this fact">
+                <a class="share-btn" href="#share" aria-label="Share on Twitter"><img src="assets/assets/home/iconmonstr-twitter-1.png" alt=""></a>
+                <a class="share-btn" href="#share" aria-label="Share on Facebook"><img src="assets/assets/home/iconmonstr-facebook-1.png" alt=""></a>
               </div>
             </article>
 
@@ -147,13 +139,9 @@
                 <p class="fact-stat">30%</p>
                 <p class="fact-text">How high crop yield losses could go by the year 2080</p>
               </div>
-              <div class="fact-share" aria-label="Share this fact">
-                <a class="share-btn" href="#share" aria-label="Share on Twitter">
-                  <img src="assets/assets/home/iconmonstr-twitter-1.png" alt="">
-                </a>
-                <a class="share-btn" href="#share" aria-label="Share on Facebook">
-                  <img src="assets/assets/home/iconmonstr-facebook-1.png" alt="">
-                </a>
+              <div class="fact-share" role="group" aria-label="Share this fact">
+                <a class="share-btn" href="#share" aria-label="Share on Twitter"><img src="assets/assets/home/iconmonstr-twitter-1.png" alt=""></a>
+                <a class="share-btn" href="#share" aria-label="Share on Facebook"><img src="assets/assets/home/iconmonstr-facebook-1.png" alt=""></a>
               </div>
             </article>
 
@@ -162,13 +150,9 @@
                 <p class="fact-stat">200 million +</p>
                 <p class="fact-text">Refugees dealing with food shortages by the year 2050</p>
               </div>
-              <div class="fact-share" aria-label="Share this fact">
-                <a class="share-btn" href="#share" aria-label="Share on Twitter">
-                  <img src="assets/assets/home/iconmonstr-twitter-1.png" alt="">
-                </a>
-                <a class="share-btn" href="#share" aria-label="Share on Facebook">
-                  <img src="assets/assets/home/iconmonstr-facebook-1.png" alt="">
-                </a>
+              <div class="fact-share" role="group" aria-label="Share this fact">
+                <a class="share-btn" href="#share" aria-label="Share on Twitter"><img src="assets/assets/home/iconmonstr-twitter-1.png" alt=""></a>
+                <a class="share-btn" href="#share" aria-label="Share on Facebook"><img src="assets/assets/home/iconmonstr-facebook-1.png" alt=""></a>
               </div>
             </article>
           </div>
@@ -176,7 +160,8 @@
       </div>
     </section>
 
-    <section class="stories-section" aria-label="Stories">
+    <!-- ============ STORIES ============ -->
+    <section class="stories-section" id="stories" aria-label="Stories">
       <div class="story-card">
         <span class="story-tab">Stories</span>
         <div class="story-photo-wrap">
@@ -184,15 +169,16 @@
         </div>
         <blockquote class="story-quote">
           <p>“I am a person who was helped by this organization. Before they gave me assistance, I was really struggling with this issue, but now my life is better.”</p>
-          <footer>BALKI, FARMER AND MOTHER IN NIGER</footer>
+          <footer>Balki, farmer and mother in Niger</footer>
         </blockquote>
         <a class="story-read-more" href="#stories">Read more</a>
       </div>
     </section>
 
+    <!-- ============ EVENT + LATEST NEWS ============ -->
     <section class="event-section" id="news" aria-label="Upcoming event and latest news">
       <div class="event-inner">
-        <h2 class="event-heading">Let's Take <br>Action Now<br>to Save the <br>Future.</h2>
+        <h2 class="event-heading">Let's Take<br class="br-mobile"> Action Now<br> to Save the<br class="br-mobile"> Future.</h2>
 
         <article class="event-card">
           <span class="event-tab">Event</span>
@@ -201,9 +187,7 @@
           </div>
           <div class="event-body">
             <h3 class="event-title">Earth Day 2018 community tree planting event</h3>
-            <p class="event-description">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet. Aliquam sed nisl porttitor nisl laoreet semper nec iaculis nibh. Curabitur in tortor lorem.
-            </p>
+            <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet. Aliquam sed<br class="br-tablet"> nisl porttitor nisl laoreet semper nec iaculis nibh. Curabitur in tortor lorem.</p>
             <a class="event-read-more" href="#news">Read more</a>
           </div>
         </article>
@@ -214,32 +198,32 @@
             <img src="assets/assets/home/meeting.png" alt="Smiling woman in a meeting with a colleague">
           </div>
           <div class="event-body">
-            <h3 class="event-title">Earth Day 2018 community tree planting event</h3>
-            <p class="event-description">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod laoreet. Aliquam sed nisl porttitor nisl laoreet semper nec iaculis nibh. Curabitur in tortor lorem.
-            </p>
+            <h3 class="event-title">Updates from the fall quarterly meeting</h3>
+            <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam mi felis, auctor vitae vestibulum vel, consequat eu dolor. Nam pellentesque euismod<br class="br-tablet"> laoreet. Aliquam sed nisl porttitor nisl laoreet semper nec iaculis nibh. Curabitur in tortor lorem.</p>
             <a class="event-read-more" href="#news">Read more</a>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- ============ NEWSLETTER ============ -->
     <section class="newsletter-section" aria-label="Newsletter subscription">
       <div class="newsletter-inner">
         <h2 class="newsletter-heading">Subscribe to our monthly newsletter and stay up to date with all news and events.</h2>
         <form class="newsletter-form" action="#" method="post">
           <label class="visually-hidden" for="newsletter-email">Enter your email address</label>
-          <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="Enter your email address" required>
+          <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
           <button class="newsletter-submit" type="submit">Subscribe</button>
         </form>
       </div>
     </section>
   </main>
 
+  <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
-        <p class="footer-brand">The Green<br>Trees <br>Initiative</p>
+        <p class="footer-brand">The Green<br>Trees<br class="br-mobile"> Initiative</p>
 
         <div class="footer-contact">
           <h3 class="footer-heading">Contact us</h3>
