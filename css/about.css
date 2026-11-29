@@ -1,0 +1,836 @@
+/* =====================================================================
+   ABOUT PAGE - styles for about.html
+   Uses the variables and shared pieces from style.css
+   (header, hero, mission badge/heading, newsletter and footer come
+   from there).
+
+   Mobile first, then tablet (48rem and up), then desktop (64rem and up).
+   Every section follows the same order:
+       mobile  ->  @media (min-width: 48rem)  ->  @media (min-width: 64rem)
+   Page order: 1 Hero, 2 Mission & values, 3 Our team, 4 Our impact,
+               5 Let's take action (story carousel), 6 Footer touch-up
+   ===================================================================== */
+
+/* the logo in the header is a link: no underline */
+.site-title a {
+  text-decoration: none;
+}
+
+/* =====================================================================
+   1. HERO  (same pieces as the home hero, but no "Take action" button)
+   Mobile : 2rem of photo is visible under the white card
+   Tablet : 4rem of photo under a taller card with smaller text
+   ===================================================================== */
+
+.about-hero {
+  padding-bottom: 2rem;
+}
+
+/* clearer photo: less navy showing through than on the home page (0.76) */
+.about-hero picture img {
+  opacity: 0.9;
+}
+
+/* mobile only: the card sits a bit lower than on the home page */
+@media (max-width: 47.9375rem) {
+  .about-hero .issue-tab {
+    margin-top: 8rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .about-hero {
+    padding-bottom: 4rem;
+  }
+}
+
+/* tablet only (768px to 1023px) */
+@media (min-width: 48rem) and (max-width: 63.9375rem) {
+  .about-hero .issue-tab {
+    margin-top: 3.25rem;
+  }
+
+  .about-hero .issue-card {
+    min-height: 16.5rem;
+  }
+
+  .about-hero .issue-card h3 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Desktop: laid out with fixed positions, measured from the design
+   (the home hero grid in style.css is not used here).
+   - hero box   : 29rem tall, navy
+   - photo      : the top 25rem only (400px)
+   - slogan     : left edge of the 70rem content, 5.5rem from the top
+   - white card : 34rem x 21rem, right edge of the content, 8rem from the
+                  top, so it hangs 4rem below the photo onto the navy
+   - "The Issue" tab: 10rem wide, 4rem in from the card's left edge,
+                  overlapping the top of the card
+   --edge = distance from the page edge to the content edge */
+@media (min-width: 64rem) {
+  .about-hero {
+    --edge: max(var(--gutter), (100% - 70rem) / 2);
+    position: relative;
+    display: block;
+    height: 29rem;
+    padding: 0;
+    background: var(--navy);
+  }
+
+  .about-hero picture {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 25rem;
+  }
+
+  .about-hero picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-hero .hero-slogan {
+    position: absolute;
+    top: 5.5rem;
+    left: var(--edge);
+    z-index: 1;
+    margin: 0;
+  }
+
+  .about-hero .issue-card {
+    position: absolute;
+    top: 8rem;
+    right: var(--edge);
+    z-index: 1;
+    box-sizing: border-box;
+    width: 34rem;
+    height: 21rem;
+    min-height: 0;
+    margin: 0;
+    padding: 3.75rem 3rem 0 4rem;
+  }
+
+  .about-hero .issue-card h3 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+
+  .about-hero .issue-tab {
+    position: absolute;
+    top: 6.8rem;
+    right: calc(var(--edge) + 20rem);
+    z-index: 2;
+    width: 10rem;
+    margin: 0;
+  }
+}
+
+/* =====================================================================
+   2. MISSION & VALUES  (navy section, 8 values)
+   The values are LEFT aligned: icon, bold title, short text.
+   Mobile : 2 columns      Tablet : 3 columns      Desktop : 4 columns
+   ===================================================================== */
+
+.mission-section .mission-heading {
+  max-width: 48rem;
+  margin-bottom: 3rem;
+}
+
+.values-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 1.5rem;
+  text-align: left;
+}
+
+.value-item img {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0 0.75rem;
+  object-fit: contain;
+}
+
+.value-item h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 47.9375rem) {
+  .mission-section {
+    padding-top: 2rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .mission-section {
+    padding-bottom: 4rem;
+  }
+
+  /* the heading is a little wider than the page content on purpose
+     (the design lets the 3rd line run into the right margin) */
+  .mission-section .mission-heading {
+    max-width: none;
+    margin: 1.5rem -2.5rem 3.75rem 0;
+    font-size: 1.75rem;
+  }
+
+  /* design: 3 columns of 12rem (192px) with 2rem (32px) between them */
+  .values-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .value-item img {
+    margin-bottom: 1rem;
+  }
+
+  .value-item h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .value-item p {
+    font-size: 0.875rem;
+    line-height: 1.4286;
+    letter-spacing: -0.00875rem; /* -0.14px, as in the design */
+  }
+}
+
+@media (min-width: 64rem) {
+  /* the hero card already hangs 4rem into this navy section */
+  .mission-section {
+    padding-top: 4rem;
+    padding-bottom: 8rem;
+  }
+
+  /* 67.5rem: line 1 and 3 of the design fit, "improvement" never
+     jumps up to line 2 */
+  .mission-section .mission-heading {
+    max-width: 67.5rem;
+    margin: 2.125rem 0 9rem;
+    font-size: var(--size-big);
+  }
+
+  /* design: 4 columns of 15rem (240px) with 3rem (48px) between them */
+  .values-list {
+    grid-template-columns: repeat(4, minmax(0, 15rem));
+    gap: 3rem;
+  }
+
+  .value-item img {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .value-item h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.75rem;
+  }
+
+  .value-item p {
+    max-width: none;
+    font-size: 1rem;
+  }
+}
+
+/* =====================================================================
+   3. OUR TEAM  (white section, 6 portraits)
+   Mobile : centred heading, 2 columns, navy caption box under each photo
+   Tablet : heading on the left, intro on the right, 2 columns, the
+            caption box overlaps the bottom of the photo (shifted right)
+   Desktop: same as tablet, 3 columns
+   ===================================================================== */
+
+.team-section {
+  background: var(--white);
+  color: var(--navy);
+  text-align: center;
+}
+
+.team-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  height: 2.5rem;
+  margin: 0 auto 1.5rem;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.035rem;
+  text-transform: uppercase;
+}
+
+.team-heading {
+  max-width: 40rem;
+  margin: 0 auto 1.25rem;
+  font-size: var(--size-big);
+}
+
+.team-intro {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+  text-align: left;
+}
+
+.team-card {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.team-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.team-caption {
+  padding: 1rem;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+@media (max-width: 47.9375rem) {
+  .team-section {
+    padding-top: 2.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  /* row 1: tab | row 2: heading + intro | row 3: the photos */
+  .team-section {
+    display: grid;
+    grid-template-columns: 1fr 16rem;
+    column-gap: 4rem;
+    align-items: start;
+    text-align: left;
+  }
+
+  .team-tab {
+    grid-column: 1 / -1;
+    margin: 0 0 1.75rem;
+  }
+
+  .team-heading {
+    grid-column: 1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .team-intro {
+    grid-column: 2;
+    max-width: none;
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* padding-right leaves room for the shifted caption boxes */
+  .team-grid {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 4rem;
+    margin-top: 4.5rem;
+    padding-right: 2rem;
+  }
+
+  .team-card {
+    background: transparent;
+  }
+
+  /* position: relative puts the caption box on top of the photo */
+  .team-caption {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 3rem;
+    margin: -1.5rem 0 0 2rem;
+    padding: 0 1rem;
+    background: var(--navy);
+    color: var(--white);
+  }
+}
+
+@media (min-width: 64rem) {
+  .team-section {
+    grid-template-columns: 1fr 34rem;
+    padding-block: 8rem 6.5rem;
+  }
+
+  .team-tab {
+    margin-bottom: 1.25rem;
+  }
+
+  /* breaks after "Meet the team of" like the design */
+  .team-heading {
+    max-width: 28rem;
+  }
+
+  /* 30rem keeps the 3 lines of the design */
+  .team-intro {
+    max-width: 30rem;
+    margin-top: 1.25rem;
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+
+  /* design: 3 photos of 20rem (320px), 4rem between, 2rem on the right
+     for the shifted caption boxes */
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4.5rem 4rem;
+    margin-top: 2.5rem;
+  }
+
+  .team-caption {
+    font-size: 1rem;
+  }
+}
+
+/* =====================================================================
+   4. OUR IMPACT  (full-width photo with a navy tint + 4 numbers)
+   Everything is centred and white.
+   Mobile : the 4 numbers are stacked
+   Tablet : 2 x 2 numbers, heading wraps by itself
+   Desktop: 4 numbers in a row
+   ===================================================================== */
+
+.impact-section {
+  position: relative;
+  padding-block: 2rem 4rem;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
+.impact-section picture {
+  position: absolute;
+  inset: 0;
+}
+
+.impact-section picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.impact-inner {
+  position: relative;
+}
+
+/* white square tab, same look as the "Mission & Values" badge */
+.impact-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  height: 2.5rem;
+  margin: 0 auto 1.25rem;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.035rem;
+  text-transform: uppercase;
+}
+
+/* the font shrinks a little on narrow phones so each of the 2 lines
+   ("...tomorrow" / "for the planet...") always fits */
+.impact-heading {
+  max-width: 44rem;
+  margin: 0 -0.5rem 2rem;
+  font-size: min(1.375rem, calc((100vw - 3rem) / 14.6));
+}
+
+.impact-stats {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.impact-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.impact-label {
+  max-width: 11rem;
+  margin: 0.5rem auto 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@media (min-width: 48rem) {
+  .impact-section {
+    padding-block: 4rem 5rem;
+  }
+
+  /* a little wider than the content so "...tomorrow for the" fits on line 1 */
+  .impact-heading {
+    max-width: none;
+    margin: 0 -1rem 3.5rem;
+    font-size: var(--size-big);
+  }
+
+  .impact-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5rem 4rem;
+  }
+
+  .impact-number {
+    font-size: 4rem;
+  }
+
+  .impact-label {
+    max-width: none;
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .impact-section {
+    padding-block: 8rem;
+  }
+
+  .impact-tab {
+    margin-bottom: 1.75rem;
+  }
+
+  /* 46rem: line 1 ends with "...tomorrow for" like the design */
+  .impact-heading {
+    max-width: 46rem;
+    margin: 0 auto 5rem;
+  }
+
+  /* same grid as the team photos: 4rem between, 2rem kept free on the
+     right, so the numbers sit slightly left of the page centre */
+  .impact-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4rem;
+    padding-right: 2rem;
+  }
+
+  .impact-number {
+    font-size: 4.25rem;
+  }
+
+  /* a little wider than the column so each label keeps its 2 lines */
+  .impact-label {
+    margin: 0.5rem -1.5rem 0;
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+}
+
+/* =====================================================================
+   5. LET'S TAKE ACTION  (navy section: display heading + story cards)
+   HTML: <section class="cta-section"> in about.html
+   Nothing scrolls or moves: the cards are a fixed row.
+   Card = white "2018" tab, photo, white text box.
+   Mobile : centred heading, ONE card, round mint arrow on the right
+            edge of the card, 4 static dots underneath
+   Tablet : left aligned heading, cards are 18rem wide, the row is cut
+            off by the right edge of the page, arrow on the right edge
+            of the page, no dots
+   Desktop: cards are 34rem wide, row starts 2rem left of the content and
+            runs off the right edge, arrow lines up with the content edge
+   ===================================================================== */
+
+/* ---------- Mobile (base) ---------- */
+.cta-section {
+  padding-block: 4rem 2.125rem;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-heading {
+  margin-bottom: 2.5rem;
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.carousel {
+  position: relative;            /* arrow is placed against the card */
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.carousel-track {
+  display: flex;
+  overflow: hidden;
+}
+
+.carousel-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+/* mobile shows one card only */
+.carousel-card:nth-child(n + 2) {
+  display: none;
+}
+
+.carousel-tab {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  height: 2.5rem;
+  margin: 0 auto -1rem;
+  background: var(--white);
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 400;
+  letter-spacing: .035rem;
+  text-transform: uppercase;
+}
+
+.carousel-photo-wrap {
+  position: relative;
+  z-index: 1;
+  background: var(--navy);
+}
+
+.carousel-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+}
+
+.carousel-body {
+  padding: 2rem 1.5rem;
+  background: var(--white);
+  color: var(--navy);
+  text-align: center;
+}
+
+.carousel-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.carousel-text {
+  margin-top: 1rem;
+  font-size: .875rem;
+  line-height: 1.7143;
+}
+
+.carousel-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9.75rem;
+  height: 2.5rem;
+  margin: 1.75rem auto 0;
+  background: var(--mint);
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* round mint arrow (img: Union 5.png on mobile, Union 5@2x.png on tablet+) */
+.cta-arrow {
+  position: absolute;
+  top: 7.25rem;
+  right: -1.0625rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.cta-arrow img {
+  display: block;
+  width: 1.546875rem;
+  height: auto;
+}
+
+/* dots: static, mobile only */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 2.125rem;
+}
+
+.carousel-dot {
+  width: .8125rem;
+  height: .8125rem;
+  border: .125rem solid var(--white);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.carousel-dot.is-active {
+  background: transparent;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 48rem) {
+  .cta-section {
+    position: relative;          /* arrow is placed against the page edge */
+    padding-block: 4rem;
+    text-align: left;
+  }
+
+  .cta-heading {
+    margin-bottom: 4rem;
+    font-size: 2.75rem;
+  }
+
+  .carousel {
+    position: static;
+    max-width: none;
+    margin: 0 calc(var(--gutter) * -1) 0 0;   /* row runs off the right edge */
+  }
+
+  .carousel-track {
+    gap: 2rem;
+  }
+
+  .carousel-card,
+  .carousel-card:nth-child(n + 2) {
+    display: block;
+    flex: 0 0 18rem;
+  }
+
+  .carousel-tab {
+    margin: 0 0 -1.25rem 2rem;
+  }
+
+  .carousel-photo-wrap img {
+    height: 13rem;
+  }
+
+  .carousel-body {
+    padding: 1.125rem 2rem 2rem;
+    text-align: left;
+  }
+
+  .carousel-link {
+    margin: 1.875rem 0 0;
+  }
+
+  .cta-arrow {
+    top: 5.3125rem;
+    right: var(--gutter);
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .cta-arrow img {
+    width: 2.0625rem;
+  }
+
+  .carousel-dots {
+    display: none;
+  }
+}
+
+/* ---------- Desktop ----------
+   Design: cards are 34rem (544px) wide with 2rem between them. The row
+   starts 2rem LEFT of the page content and runs off the right edge of
+   the page. The round arrow lines up with the right edge of the content
+   and is centred on the first line of the heading. */
+@media (min-width: 64rem) {
+  .cta-section {
+    padding-block: 7.5rem 8rem;
+  }
+
+  .cta-heading {
+    margin-bottom: 6rem;
+    font-size: var(--size-display);
+  }
+
+  .carousel {
+    margin: 0 0 0 -2rem;
+  }
+
+  /* visible: the cards run past the track, the section clips them at
+     the edge of the page (overflow: hidden above) */
+  .carousel-track {
+    overflow: visible;
+    gap: 2rem;
+  }
+
+  .carousel-card,
+  .carousel-card:nth-child(n + 2) {
+    flex-basis: 34rem;
+  }
+
+  .carousel-tab {
+    margin-left: 4rem;
+  }
+
+  .carousel-photo-wrap img {
+    height: 24.5rem;
+  }
+
+  .carousel-body {
+    padding: 3.75rem 3rem 3.75rem 4rem;
+  }
+
+  .carousel-title {
+    font-size: 1.75rem;
+    line-height: 1.35;
+  }
+
+  .carousel-text {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .carousel-link {
+    width: 10rem;
+    height: 3rem;
+    margin: 2.625rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  .cta-arrow {
+    /* section padding + half a heading line - half the arrow */
+    top: calc(7.5rem + var(--size-display) * 0.525 - 2rem);
+    /* right edge of the 70rem page content */
+    right: max(var(--gutter), (100% - 70rem) / 2);
+  }
+}
+
+/* =====================================================================
+   6. FOOTER TOUCH-UP: brand name is bold on every screen size
+   ===================================================================== */
+
+.footer-brand {
+  font-weight: 700;
+}

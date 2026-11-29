@@ -1,0 +1,415 @@
+/* =====================================================================
+   DONATION PAGE - structure and styles for donation.html
+   Uses only the variables from style.css. Header and footer come
+   from style.css and are not repeated here.
+
+   Mobile first, then tablet (48rem and up), then desktop (64rem and up).
+   ===================================================================== */
+
+/* =====================================================================
+   1. HEADER (all screens): only the centred logo, like the designs.
+   ===================================================================== */
+
+.site-title a {
+  text-decoration: none;
+}
+
+.site-header {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  padding-block: 1.25rem;
+}
+
+.site-title {
+  text-align: center;
+}
+
+.site-nav,
+.donate-button {
+  display: none;
+}
+
+/* line breaks that only exist on desktop (the 4-line heading) */
+.br-desktop {
+  display: none;
+}
+
+/* =====================================================================
+   2. HERO  (photo background, heading, navy form card)
+   main > section already gives the page side padding from style.css
+   ===================================================================== */
+
+.donation-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 2rem;
+  background-color: var(--navy);
+  background-image: url("../assets/assets/donation/annie-spratt-427340-unsplash.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--white);
+}
+
+.donation-heading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* =====================================================================
+   3. FORM CARD
+   ===================================================================== */
+
+.donation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 2rem;
+  background: var(--navy);
+}
+
+.donation-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  border: 0;
+}
+
+.donation-legend {
+  margin-bottom: 0.5rem;
+  font-size: var(--size-big);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* one label + one input */
+.donation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+/* fields side by side */
+.donation-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* city is wide, state and zip are narrow */
+.donation-row-address {
+  grid-template-columns: 7fr 3fr 3fr;
+}
+
+.donation-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* underline-style inputs */
+.donation-input {
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 0.125rem solid var(--mint);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mint);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.donation-input::placeholder {
+  color: var(--white);
+  opacity: 0.3;
+}
+
+.donation-input:focus-visible {
+  outline: 0.1875rem solid #ffbf47;
+  outline-offset: 0.125rem;
+}
+
+/* state dropdown with a mint arrow */
+.donation-select {
+  appearance: none;
+  padding-right: 1.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c1f7d5' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 0.625rem;
+}
+
+.donation-select option {
+  color: var(--navy);
+}
+
+/* =====================================================================
+   4. CARD DETAILS: expiration (MM, YYYY) + security code on one grid
+        row 1:  [ Expiration date    ] [ Security code ]
+        row 2:  [ MM ] [ YYYY ]        [ CVC ]
+   ===================================================================== */
+
+.donation-card-row {
+  display: grid;
+  grid-template-columns: repeat(3, 3.125rem);
+  gap: 0.25rem 1rem;
+}
+
+.donation-exp-label {
+  grid-column: 1 / 3;
+  grid-row: 1;
+}
+
+.donation-cvc-label {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.donation-exp-month {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.donation-exp-year {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.donation-cvc {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* =====================================================================
+   5. CONFIRM TEXT + BUTTONS
+   ===================================================================== */
+
+.donation-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.donation-confirm-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.donation-submit {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 6.25rem;
+  background: var(--mint);
+  color: var(--navy);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.donation-back {
+  align-self: flex-start;
+  color: var(--mint);
+  text-underline-offset: 0.1875rem;
+}
+
+/* =====================================================================
+   6. TABLET  (48rem and up)
+   ===================================================================== */
+
+@media (min-width: 48rem) {
+
+  /* ---------- Header ---------- */
+  .site-header {
+    padding-block: 2rem;
+  }
+
+  /* ---------- Hero ---------- */
+  .donation-hero {
+    gap: 3.5rem;
+    padding-block: 4rem 5rem;
+  }
+
+  .donation-heading {
+    font-size: 2.75rem;
+    line-height: 1.05;
+  }
+
+  /* ---------- Form card ---------- */
+  .donation-form {
+    padding: 3.5rem 4rem 4.5rem;
+  }
+
+  .donation-group {
+    gap: 2rem;
+  }
+
+  .donation-legend {
+    font-size: 1.75rem;
+  }
+
+  .donation-label {
+    font-size: 0.9375rem;
+  }
+
+  .donation-input {
+    height: 3rem;
+    font-size: 1.25rem;
+  }
+
+  /* the label only says "Expiration" on tablet */
+  .donation-label-extra {
+    display: none;
+  }
+
+  /* first name | last name */
+  .donation-row {
+    column-gap: 4rem;
+  }
+
+  /* city (14rem) ... state (6rem) | zip (6rem) */
+  .donation-row-address {
+    grid-template-columns: 1fr 6rem 6rem;
+    column-gap: 2rem;
+  }
+
+  .donation-row-address > :first-child {
+    max-width: 14rem;
+  }
+
+  /* MM (6rem) | YYYY (6rem) ... CVC (6rem), 5 columns incl. the spaces */
+  .donation-card-row {
+    grid-template-columns: 6rem 2rem 6rem 4rem 6rem;
+    column-gap: 0;
+  }
+
+  .donation-exp-label {
+    grid-column: 1 / 4;
+  }
+
+  .donation-exp-year {
+    grid-column: 3;
+  }
+
+  .donation-cvc-label,
+  .donation-cvc {
+    grid-column: 5;
+  }
+
+  /* ---------- Confirm: text on top, "Go back" left, button right ---------- */
+  .donation-confirm {
+    display: grid;
+    grid-template-columns: 1fr 16rem;
+    align-items: center;
+    gap: 4rem 2rem;
+  }
+
+  .donation-confirm-text {
+    grid-column: 1 / -1;
+    font-size: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .donation-back {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 1.125rem;
+  }
+
+  .donation-submit {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 3.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* =====================================================================
+   FOOTER BRAND: bold on every screen size (style.css only has it on tablet)
+   ===================================================================== */
+
+.footer-brand {
+  font-weight: 700;
+}
+
+/* =====================================================================
+   FOOTER LABEL: "Learn more" on mobile/tablet, "Links" on desktop
+   ===================================================================== */
+
+.footer-label-desktop {
+  display: none;
+}
+
+/* =====================================================================
+   7. DESKTOP  (64rem and up, designed at 1440px)
+        card (left)  |  heading (right)  on a full-width photo
+   The card keeps its tablet layout; only the hero and footer change.
+   ===================================================================== */
+
+@media (min-width: 64rem) {
+
+  /* ---------- Hero: card left, heading right ---------- */
+  .donation-hero {
+    display: grid;
+    grid-template-columns: 640fr 384fr;
+    column-gap: 3rem;
+    align-items: start;
+    padding-block: 5rem 8rem;
+    background-image: url("../assets/assets/donation/annie-spratt-427340-unsplash@2x.png");
+  }
+
+  .donation-form {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .donation-heading {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: var(--size-display);
+    line-height: 1.05;
+    text-align: left;
+  }
+
+  .br-desktop {
+    display: inline;
+  }
+
+  /* ---------- Footer: "Links" instead of "Learn more", no underlines ---------- */
+  .footer-label-tablet {
+    display: none;
+  }
+
+  .footer-label-desktop {
+    display: inline;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+  }
+}
+
+/* full design width (1248px and up): the exact 6rem space between card and heading */
+@media (min-width: 78rem) {
+  .donation-hero {
+    column-gap: 6rem;
+  }
+}
